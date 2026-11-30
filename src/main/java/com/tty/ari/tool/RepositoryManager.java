@@ -19,6 +19,7 @@ import com.tty.ari.mapper.WhitelistMapper;
 import org.apache.ibatis.session.SqlSessionFactory;
 
 import java.time.Duration;
+import java.util.Collection;
 import java.util.concurrent.Executor;
 import java.util.function.Supplier;
 
@@ -79,6 +80,10 @@ public final class RepositoryManager implements AutoCloseable {
 
     public void clearAllCaches() {
         this.registry.clearAllCaches();
+    }
+
+    public Collection<CachedRepository<?, ?>> repositories() {
+        return this.registry.repositories();
     }
 
     @Override
