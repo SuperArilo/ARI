@@ -51,7 +51,7 @@ public class SetHomeArgs extends RequiredArgumentCommand<String> {
             return;
         }
 
-        OwnedRepository<ServerHome, Long> homes = Ari.REPOSITORY_MANAGER.homes().forOwner(player.getUniqueId());
+        OwnedRepository<ServerHome, Long> homes = Ari.REPOSITORY_MANAGER.homes().forOwner(player.getUniqueId().toString());
 
         homes.count(Query.of(ServerHome.class)).thenCompose(count -> {
             if (count + 1 > Ari.PERMISSION_SERVICE.getMaxCountInPermission(player, "home")) {

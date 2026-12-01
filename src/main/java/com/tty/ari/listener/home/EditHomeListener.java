@@ -74,7 +74,7 @@ public class EditHomeListener extends OnGuiEditListener<HomeEditor, ServerHome> 
             event.getInventory().close();
             Ari.instance.getStatusManager().get(GuiManagerStateService.class).addState(new GuiState(player, new HomeList(player)));
         });
-        registry.addAsync(FunctionType.DELETE, (event, homeEditor, player) -> Ari.REPOSITORY_MANAGER.homes().forOwner(player.getUniqueId())
+        registry.addAsync(FunctionType.DELETE, (event, homeEditor, player) -> Ari.REPOSITORY_MANAGER.homes().forOwner(player.getUniqueId().toString())
                 .delete(Query.of(ServerHome.class).eq(ServerHome::getHomeId, homeEditor.getHome().getHomeId()))
                 .thenCompose(count -> {
             if (count == 1) {
@@ -147,7 +147,7 @@ public class EditHomeListener extends OnGuiEditListener<HomeEditor, ServerHome> 
                 }
             }
         });
-        registry.addAsync(FunctionType.SAVE, (event, homeEditor, player) -> Ari.REPOSITORY_MANAGER.homes().forOwner(player.getUniqueId())
+        registry.addAsync(FunctionType.SAVE, (event, homeEditor, player) -> Ari.REPOSITORY_MANAGER.homes().forOwner(player.getUniqueId().toString())
                 .save(homeEditor.getHome())
                 .thenAccept(status -> {})
                 .exceptionally(i -> {
