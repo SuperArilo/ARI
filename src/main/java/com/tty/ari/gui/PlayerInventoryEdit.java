@@ -80,6 +80,13 @@ public class PlayerInventoryEdit extends BaseConfigInventory {
     @Override
     protected void beforeRenderFunctionItemsAsync(Map<String, FunctionItems> functionItems) {
         if(functionItems == null) return;
+        if (this.cache == null) {
+            Ari.instance.getLog().debug("player {} data not found, skip rendering function items.", this.getMonitoree().getName());
+            if (this.getOfflinePlayer() instanceof Player viewer) {
+                Ari.instance.getScheduler().runAtEntity(viewer, i -> viewer.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-player.not-exist"))), null);
+            }
+            return;
+        }
         for (FunctionItems value : functionItems.values()) {
             switch (value.getType()) {
                 case PLAYER_HEAD -> {
