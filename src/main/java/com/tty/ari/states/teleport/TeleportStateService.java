@@ -146,7 +146,10 @@ public class TeleportStateService extends StateService<AsyncState> {
             }
             case EntityToLocationState toLocationState -> {
                 targetLocation = toLocationState.getLocation();
-                if (targetLocation == null) return;
+                if (targetLocation == null) {
+                    this.removeEntityInitData(owner);
+                    return;
+                }
                 afterAction = () -> handleTeleportAfter(owner, targetLocation,
                         () -> this.removeEntityInitData(owner),
                         () -> machine.addState(new CooldownState(owner, this.getCooldownTime(toLocationState.getType()), toLocationState.getType()))
@@ -163,6 +166,7 @@ public class TeleportStateService extends StateService<AsyncState> {
                 };
             }
             default -> {
+                this.removeEntityInitData(owner);
                 return;
             }
         }
