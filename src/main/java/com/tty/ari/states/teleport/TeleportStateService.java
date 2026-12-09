@@ -166,7 +166,8 @@ public class TeleportStateService extends StateService<AsyncState> {
                 return;
             }
         }
-        Ari.TELEPORTING_SERVICE.teleport(owner, targetLocation).after(afterAction);
+        UUID id = Ari.TELEPORTING_SERVICE.teleport(owner, targetLocation);
+        Ari.TELEPORTING_SERVICE.after(id, afterAction);
     }
 
     @Override

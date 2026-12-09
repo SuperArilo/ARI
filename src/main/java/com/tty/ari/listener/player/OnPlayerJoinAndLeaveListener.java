@@ -192,7 +192,8 @@ public class OnPlayerJoinAndLeaveListener implements Listener {
                 if(this.isPlayerInsideBlock(player)) {
                     Ari.instance.getLog().debug("player {} inside block, teleport safe location.", player.getName());
                     Location safeLocation = this.findSafeLocationAbove(player.getLocation());
-                    Ari.TELEPORTING_SERVICE.teleport(player, safeLocation).after(() -> player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("function.teleport.not-safe-location"), player)));
+                    UUID id = Ari.TELEPORTING_SERVICE.teleport(player, safeLocation);
+                    Ari.TELEPORTING_SERVICE.after(id, () -> player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("function.teleport.not-safe-location"), player)));
                 }
             }, () -> Ari.instance.getLog().error("error on player join server."));
 
