@@ -155,18 +155,19 @@ public class OnPlayerJoinAndLeaveListener implements Listener {
                 }
                 return players.save(serverPlayer).thenApply(saved -> serverPlayer);
             }
-        }).whenComplete((i, ex) -> {
+        }).whenComplete((i, ex) -> Ari.instance.getExecutorSync().execute(() -> {
             if (ex != null) {
                 Ari.instance.getLog().error(ex);
-                Ari.instance.getScheduler().run(r -> player.kick(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-error"))));
+                player.kick(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-error")));
                 return;
             }
 
             FunctionConfig config = Ari.instance.getConfigurationManager().get(FunctionConfig.class);
-            if(!player.hasPlayedBefore() && (config.getSpawnFirstJoin() && config.isEnable(TeleportType.SPAWN))) {
+            boolean firstJoinSpawn = !player.hasPlayedBefore() && (config.getSpawnFirstJoin() && config.isEnable(TeleportType.SPAWN));
+            if(firstJoinSpawn) {
                 SpawnLocation spawnLocation = config.getSpawnLocation();
-                if (config.getSpawnLocation() != null) {
-                    Ari.TELEPORTING_SERVICE.teleport(player, new Location(
+                if (spawnLocation != null) {
+                    UUID id = Ari.TELEPORTING_SERVICE.teleport(player, new Location(
                             Bukkit.getServer().getWorld(spawnLocation.getWorldName()),
                             spawnLocation.getX(),
                             spawnLocation.getY(),
@@ -174,28 +175,22 @@ public class OnPlayerJoinAndLeaveListener implements Listener {
                             spawnLocation.getYaw(),
                             spawnLocation.getPitch()
                     ));
+                    Ari.TELEPORTING_SERVICE.after(id, () -> this.checkSafeLanding(player));
                 } else {
                     Ari.instance.getLog().info("server not set spawn location.");
+                    this.checkSafeLanding(player);
                 }
-                if(this.messageFirstJoin) {
-                    ConfigUtils.t("server.message.on-first-login", player).thenAccept(t -> Ari.instance.getScheduler().run(task -> Bukkit.broadcast(t)));
-                    return;
-                }
+            } else {
+                this.checkSafeLanding(player);
             }
-            if(this.messageOnLogin) {
+            if(firstJoinSpawn && this.messageFirstJoin) {
+                ConfigUtils.t("server.message.on-first-login", player).thenAccept(t -> Ari.instance.getScheduler().run(task -> Bukkit.broadcast(t)));
+            } else if(this.messageOnLogin) {
                 ConfigUtils.t("server.message.on-login", player).thenAccept(t -> Ari.instance.getScheduler().run(task -> Bukkit.broadcast(t)));
             }
             //添加玩家登录的状态
             Ari.instance.getStatusManager().get(PlayerSaveDataStateService.class).addState(new PlayerSaveState(player, nowLoginTime));
             Ari.instance.getStatusManager().get(PlayerAFKService.class).addState(new PlayerAFKState(player));
-            Ari.instance.getScheduler().runAtEntity(player, o -> {
-                if(this.isPlayerInsideBlock(player)) {
-                    Ari.instance.getLog().debug("player {} inside block, teleport safe location.", player.getName());
-                    Location safeLocation = this.findSafeLocationAbove(player.getLocation());
-                    UUID id = Ari.TELEPORTING_SERVICE.teleport(player, safeLocation);
-                    Ari.TELEPORTING_SERVICE.after(id, () -> player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("function.teleport.not-safe-location"), player)));
-                }
-            }, () -> Ari.instance.getLog().error("error on player join server."));
 
             //如果处于维护模式，为 op 添加 bar
             MaintenanceBossBarService service = Ari.instance.getStatusManager().get(MaintenanceBossBarService.class);
@@ -206,7 +201,7 @@ public class OnPlayerJoinAndLeaveListener implements Listener {
             //将玩家添加进缓存
             PlayerCache.addPlayer(player);
 
-        });
+        }));
     }
 
     @EventHandler
@@ -279,6 +274,17 @@ public class OnPlayerJoinAndLeaveListener implements Listener {
             }
         }
         return world.getSpawnLocation();
+    }
+
+    private void checkSafeLanding(Player player) {
+        Ari.instance.getScheduler().runAtEntity(player, o -> {
+            if(this.isPlayerInsideBlock(player)) {
+                Ari.instance.getLog().debug("player {} inside block, teleport safe location.", player.getName());
+                Location safeLocation = this.findSafeLocationAbove(player.getLocation());
+                UUID id = Ari.TELEPORTING_SERVICE.teleport(player, safeLocation);
+                Ari.TELEPORTING_SERVICE.after(id, () -> player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("function.teleport.not-safe-location"), player)));
+            }
+        }, () -> Ari.instance.getLog().error("error on player join server."));
     }
 
     private boolean getWhitelistEnable() {
