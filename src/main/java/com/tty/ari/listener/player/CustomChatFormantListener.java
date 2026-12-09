@@ -12,7 +12,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class CustomChatFormantListener implements Listener {
@@ -30,7 +29,7 @@ public class CustomChatFormantListener implements Listener {
             }
         }
         try {
-            Component component = Ari.instance.getEngine().render(this.getPattern(player), player).get(500, TimeUnit.MILLISECONDS);
+            Component component = Ari.instance.getEngine().renderSync(this.getPattern(player), player);
             event.renderer(((source, sourceDisplayName, message, viewer) -> component));
         } catch (Exception e) {
             player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-error"), player));
@@ -48,7 +47,7 @@ public class CustomChatFormantListener implements Listener {
             }
         });
         if (s.get().isEmpty()) {
-            s.set(groupsPattern.get("_default_"));
+            s.set(groupsPattern.getOrDefault("_default_", "<source_display_name>: <message>"));
         }
         return s.get();
     }
