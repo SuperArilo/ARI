@@ -35,7 +35,7 @@ public class AttackBarConfig extends BaseDownloadUrlConfig implements AllowEnabl
     }
 
     public List<String> getExcludedEntities() {
-        return this.getStringList("attack-bar.damage-tracker.entities");
+        return this.getStringList("attack-bar.damage-tracker.excluded-entities");
     }
 
 }
