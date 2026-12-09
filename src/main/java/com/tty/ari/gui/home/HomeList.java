@@ -52,42 +52,49 @@ public class HomeList extends BaseDataItemConfigInventory<ServerHome> {
         List<String> rawLore = ((BaseDataMenu) this.getBaseMenu()).getDataItems().getLore();
 
         for (ServerHome ph : data) {
-            ItemStack itemStack = this.createItemStack(ph.getShowMaterial());
-            if (itemStack == null) {
-                Ari.instance.getLog().error("There is a problem with the homeID: [{}] of the player: [{}]", ph.getHomeId(), this.getOfflinePlayer().getName());
-                Ari.instance.getLog().warn("Skip the rendering homeId [{}] process...", ph.getHomeId());
+            try {
+                ItemStack itemStack = this.createItemStack(ph.getShowMaterial());
+                if (itemStack == null) {
+                    Ari.instance.getLog().error("There is a problem with the homeID: [{}] of the player: [{}]", ph.getHomeId(), this.getOfflinePlayer().getName());
+                    Ari.instance.getLog().warn("Skip the rendering homeId [{}] process...", ph.getHomeId());
+                    if (this.getOfflinePlayer() instanceof Player player) {
+                        player.sendMessage(Ari.DATA_SERVICE.getValue("base.on-error"));
+                    }
+                    continue;
+                }
+
+                List<Component> textComponents = new ArrayList<>();
+                Location location = FormatUtils.parseLocation(ph.getLocation());
+
+                Map<String, Component> types = new HashMap<>();
+                types.put(IconKeyType.ID.getKey(), Component.text(ph.getHomeId()));
+                types.put(IconKeyType.X.getKey(), Component.text(FormatUtils.formatTwoDecimalPlaces(location.getX())));
+                types.put(IconKeyType.Y.getKey(), Component.text(FormatUtils.formatTwoDecimalPlaces(location.getY())));
+                types.put(IconKeyType.Z.getKey(), Component.text(FormatUtils.formatTwoDecimalPlaces(location.getZ())));
+                types.put(IconKeyType.WORLD_NAME.getKey(), Component.text(location.getWorld() == null ? "" : location.getWorld().getName()));
+
+                for (String line : rawLore) {
+                    textComponents.add(Ari.instance.getEngine().directRender(line, types));
+                }
+
+                this.getPlugin().getNbtManager().setNbt(NbtGuiValue.GUI_DATA_ID, itemStack, PersistentDataType.STRING, ph.getHomeId());
+                this.getPlugin().getNbtManager().setNbt(NbtGuiValue.GUI_FUNCTION_ICON, itemStack, PersistentDataType.STRING, FunctionType.DATA.getName());
+
+                ItemMeta itemMeta = itemStack.getItemMeta();
+                itemMeta.displayName(Ari.instance.getEngine().directRender(ph.getHomeName(), this.getOfflinePlayer()));
+                itemMeta.lore(textComponents);
+
+                if (ph.isTopSlot()) {
+                    this.setHighlight(itemMeta);
+                }
+                itemStack.setItemMeta(itemMeta);
+                list.add(itemStack);
+            } catch (Exception e) {
+                Ari.instance.getLog().error(e, "Failed to render home item for homeId [{}], skipped.", ph.getHomeId());
                 if (this.getOfflinePlayer() instanceof Player player) {
                     player.sendMessage(Ari.DATA_SERVICE.getValue("base.on-error"));
                 }
-                continue;
             }
-
-            List<Component> textComponents = new ArrayList<>();
-            Location location = FormatUtils.parseLocation(ph.getLocation());
-
-            Map<String, Component> types = new HashMap<>();
-            types.put(IconKeyType.ID.getKey(), Component.text(ph.getHomeId()));
-            types.put(IconKeyType.X.getKey(), Component.text(FormatUtils.formatTwoDecimalPlaces(location.getX())));
-            types.put(IconKeyType.Y.getKey(), Component.text(FormatUtils.formatTwoDecimalPlaces(location.getY())));
-            types.put(IconKeyType.Z.getKey(), Component.text(FormatUtils.formatTwoDecimalPlaces(location.getZ())));
-            types.put(IconKeyType.WORLD_NAME.getKey(), Component.text(location.getWorld().getName()));
-
-            for (String line : rawLore) {
-                textComponents.add(Ari.instance.getEngine().directRender(line, types));
-            }
-
-            this.getPlugin().getNbtManager().setNbt(NbtGuiValue.GUI_DATA_ID, itemStack, PersistentDataType.STRING, ph.getHomeId());
-            this.getPlugin().getNbtManager().setNbt(NbtGuiValue.GUI_FUNCTION_ICON, itemStack, PersistentDataType.STRING, FunctionType.DATA.getName());
-
-            ItemMeta itemMeta = itemStack.getItemMeta();
-            itemMeta.displayName(Ari.instance.getEngine().directRender(ph.getHomeName(), this.getOfflinePlayer()));
-            itemMeta.lore(textComponents);
-
-            if (ph.isTopSlot()) {
-                this.setHighlight(itemMeta);
-            }
-            itemStack.setItemMeta(itemMeta);
-            list.add(itemStack);
         }
         return list;
     }

@@ -53,54 +53,61 @@ public class WarpList extends BaseDataItemConfigInventory<ServerWarp> {
         List<String> rawLore = ((BaseDataMenu) this.getBaseMenu()).getDataItems().getLore();
 
         for (ServerWarp serverWarp : data) {
-            ItemStack itemStack = this.createItemStack(serverWarp.getShowMaterial());
-            if (itemStack == null) {
-                Ari.instance.getLog().warn("There is a problem with the warpID: [{}] of the player: [{}]", serverWarp.getWarpId(), this.getOfflinePlayer().getName());
-                Ari.instance.getLog().error("Skip the rendering warpId [{}] process...", serverWarp.getWarpId());
+            try {
+                ItemStack itemStack = this.createItemStack(serverWarp.getShowMaterial());
+                if (itemStack == null) {
+                    Ari.instance.getLog().warn("There is a problem with the warpID: [{}] of the player: [{}]", serverWarp.getWarpId(), this.getOfflinePlayer().getName());
+                    Ari.instance.getLog().error("Skip the rendering warpId [{}] process...", serverWarp.getWarpId());
+                    if (this.getOfflinePlayer() instanceof Player player) {
+                        player.sendMessage(Ari.DATA_SERVICE.getValue("base.on-error"));
+                    }
+                    continue;
+                }
+
+                List<Component> textComponents = new ArrayList<>();
+                Location location = FormatUtils.parseLocation(serverWarp.getLocation());
+
+                boolean hasPermission = serverWarp.getPermission() == null ||
+                        serverWarp.getPermission().isEmpty() ||
+                        Ari.PERMISSION_SERVICE.hasPermission((Player) this.getOfflinePlayer(), serverWarp.getPermission()) ||
+                        UUID.fromString(serverWarp.getCreateBy()).equals(this.getOfflinePlayer().getUniqueId());
+
+                Map<String, Component> types = new HashMap<>();
+                types.put(IconKeyType.ID.getKey(), Component.text(serverWarp.getWarpId()));
+                types.put(IconKeyType.X.getKey(), Component.text(FormatUtils.formatTwoDecimalPlaces(location.getX())));
+                types.put(IconKeyType.Y.getKey(), Component.text(FormatUtils.formatTwoDecimalPlaces(location.getY())));
+                types.put(IconKeyType.Z.getKey(), Component.text(FormatUtils.formatTwoDecimalPlaces(location.getZ())));
+                types.put(IconKeyType.WORLD_NAME.getKey(), Component.text(location.getWorld() == null ? "":location.getWorld().getName()));
+
+                types.put(IconKeyType.PLAYER_NAME.getKey(), Ari.instance.getEngine().directRender(PlayerCache.getPlayer(UUID.fromString(serverWarp.getCreateBy())).getName()));
+                Double cost = serverWarp.getCost();
+                types.put(IconKeyType.COST.getKey(), Ari.instance.getEngine().directRender(cost == null || cost == 0 || Ari.ECONOMY_SERVICE.isNull() ? baseFree : cost + Ari.ECONOMY_SERVICE.getNamePlural()));
+                types.put(IconKeyType.TOP_SLOT.getKey(), Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue(serverWarp.isTopSlot() ? "base.yes_re":"base.no_re")));
+                types.put(IconKeyType.PERMISSION.getKey(), Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue(hasPermission ? "base.yes_re":"base.no_re")));
+
+
+                for (String s : rawLore) {
+                    textComponents.add(Ari.instance.getEngine().directRender(s, types));
+                }
+
+                this.getPlugin().getNbtManager().setNbt(NbtGuiValue.GUI_DATA_ID, itemStack, PersistentDataType.STRING, serverWarp.getWarpId());
+                this.getPlugin().getNbtManager().setNbt(NbtGuiValue.GUI_FUNCTION_ICON, itemStack, PersistentDataType.STRING, FunctionType.DATA.getName());
+
+                ItemMeta itemMeta = itemStack.getItemMeta();
+                itemMeta.displayName(Ari.instance.getEngine().directRender(serverWarp.getWarpName(), this.getOfflinePlayer()));
+                itemMeta.lore(textComponents);
+
+                if (serverWarp.isTopSlot()) {
+                    this.setHighlight(itemMeta);
+                }
+                itemStack.setItemMeta(itemMeta);
+                list.add(itemStack);
+            } catch (Exception e) {
+                Ari.instance.getLog().error(e, "Failed to render warp item for warpId [{}], skipped.", serverWarp.getWarpId());
                 if (this.getOfflinePlayer() instanceof Player player) {
                     player.sendMessage(Ari.DATA_SERVICE.getValue("base.on-error"));
                 }
-                continue;
             }
-
-            List<Component> textComponents = new ArrayList<>();
-            Location location = FormatUtils.parseLocation(serverWarp.getLocation());
-
-            boolean hasPermission = serverWarp.getPermission() == null ||
-                    serverWarp.getPermission().isEmpty() ||
-                    Ari.PERMISSION_SERVICE.hasPermission((Player) this.getOfflinePlayer(), serverWarp.getPermission()) ||
-                    UUID.fromString(serverWarp.getCreateBy()).equals(this.getOfflinePlayer().getUniqueId());
-
-            Map<String, Component> types = new HashMap<>();
-            types.put(IconKeyType.ID.getKey(), Component.text(serverWarp.getWarpId()));
-            types.put(IconKeyType.X.getKey(), Component.text(FormatUtils.formatTwoDecimalPlaces(location.getX())));
-            types.put(IconKeyType.Y.getKey(), Component.text(FormatUtils.formatTwoDecimalPlaces(location.getY())));
-            types.put(IconKeyType.Z.getKey(), Component.text(FormatUtils.formatTwoDecimalPlaces(location.getZ())));
-            types.put(IconKeyType.WORLD_NAME.getKey(), Component.text(location.getWorld() == null ? "":location.getWorld().getName()));
-
-            types.put(IconKeyType.PLAYER_NAME.getKey(), Ari.instance.getEngine().directRender(PlayerCache.getPlayer(UUID.fromString(serverWarp.getCreateBy())).getName()));
-            Double cost = serverWarp.getCost();
-            types.put(IconKeyType.COST.getKey(), Ari.instance.getEngine().directRender(cost == null || cost == 0 || Ari.ECONOMY_SERVICE.isNull() ? baseFree : cost + Ari.ECONOMY_SERVICE.getNamePlural()));
-            types.put(IconKeyType.TOP_SLOT.getKey(), Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue(serverWarp.isTopSlot() ? "base.yes_re":"base.no_re")));
-            types.put(IconKeyType.PERMISSION.getKey(), Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue(hasPermission ? "base.yes_re":"base.no_re")));
-
-
-            for (String s : rawLore) {
-                textComponents.add(Ari.instance.getEngine().directRender(s, types));
-            }
-
-            this.getPlugin().getNbtManager().setNbt(NbtGuiValue.GUI_DATA_ID, itemStack, PersistentDataType.STRING, serverWarp.getWarpId());
-            this.getPlugin().getNbtManager().setNbt(NbtGuiValue.GUI_FUNCTION_ICON, itemStack, PersistentDataType.STRING, FunctionType.DATA.getName());
-
-            ItemMeta itemMeta = itemStack.getItemMeta();
-            itemMeta.displayName(Ari.instance.getEngine().directRender(serverWarp.getWarpName(), this.getOfflinePlayer()));
-            itemMeta.lore(textComponents);
-
-            if (serverWarp.isTopSlot()) {
-                this.setHighlight(itemMeta);
-            }
-            itemStack.setItemMeta(itemMeta);
-            list.add(itemStack);
         }
         return list;
     }
