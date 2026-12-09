@@ -26,6 +26,8 @@ import java.util.concurrent.TimeoutException;
 
 public class RandomTpStateService extends StateService<RandomTpState> {
 
+    private static final int MAX_XZ_ATTEMPTS = 50;
+
     private final SearchSafeLocation searchSafeLocation;
     private Map<String, RtpConfig> rtpConfigMap;
 
@@ -189,13 +191,16 @@ public class RandomTpStateService extends StateService<RandomTpState> {
         double borderMinZ = centerZ - size / 2;
         double borderMaxZ = centerZ + size / 2;
 
-        int absX = PublicFunctionUtils.randomGenerator(minRadius, maxRadius);
-        int absZ = PublicFunctionUtils.randomGenerator(minRadius, maxRadius);
-        int x = PublicFunctionUtils.randomGenerator(0, 1) == 0 ? absX : -absX;
-        int z = PublicFunctionUtils.randomGenerator(0, 1) == 0 ? absZ : -absZ;
+        // 以边界中心为基准生成坐标，并重试直到落在边界内，避免单次失败即终止
+        for (int attempt = 0; attempt < MAX_XZ_ATTEMPTS; attempt++) {
+            int absX = PublicFunctionUtils.randomGenerator(minRadius, maxRadius);
+            int absZ = PublicFunctionUtils.randomGenerator(minRadius, maxRadius);
+            int x = (int) centerX + (PublicFunctionUtils.randomGenerator(0, 1) == 0 ? absX : -absX);
+            int z = (int) centerZ + (PublicFunctionUtils.randomGenerator(0, 1) == 0 ? absZ : -absZ);
 
-        if (x >= borderMinX && x <= borderMaxX && z >= borderMinZ && z <= borderMaxZ) {
-            return new int[]{x, z};
+            if (x >= borderMinX && x <= borderMaxX && z >= borderMinZ && z <= borderMaxZ) {
+                return new int[]{x, z};
+            }
         }
 
         return null;
