@@ -216,10 +216,7 @@ public class OnPlayerJoinAndLeaveListener implements Listener {
 
         if (!manager.get(PlayerVanishService.class).isNotHaveState(player)) {
             event.quitMessage(null);
-            return;
-        }
-
-        if(this.messageOnLeave) {
+        } else if (this.messageOnLeave) {
             event.quitMessage(null);
             ConfigUtils.t("server.message.on-leave", player).thenAccept(i -> Ari.instance.getScheduler().run(t -> Bukkit.broadcast(i)));
         }
