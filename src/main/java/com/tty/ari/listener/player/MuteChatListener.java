@@ -15,8 +15,7 @@ import java.util.List;
 
 public class MuteChatListener implements Listener {
 
-    // LOW：在聊天格式化/冷却（NORMAL）与第三方监听器之前取消，避免冷却被无效消耗、消息泄漏给外部插件
-    @EventHandler(priority = EventPriority.LOW)
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onChat(AsyncChatEvent event) {
         ChatConfig chatConfig = Ari.instance.getConfigurationManager().get(ChatConfig.class);
         if (!chatConfig.isMuteEnable()) return;
