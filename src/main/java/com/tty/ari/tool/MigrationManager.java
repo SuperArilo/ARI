@@ -51,19 +51,13 @@ public record MigrationManager(SQLType sqlType, String tablePrefix, DataSource d
 
     private void applyMigration(Migration migration) throws SQLException {
         try (Connection conn = dataSource.getConnection()) {
-            if (sqlType == SQLType.MYSQL) {
-                conn.setAutoCommit(false);
-            }
+            conn.setAutoCommit(false);
             try {
                 migration.migrate(conn, sqlType, tablePrefix);
                 this.recordMigration(conn, migration);
-                if (sqlType == SQLType.MYSQL) {
-                    conn.commit();
-                }
+                conn.commit();
             } catch (SQLException e) {
-                if (sqlType == SQLType.MYSQL) {
-                    conn.rollback();
-                }
+                conn.rollback();
                 throw e;
             }
         }
