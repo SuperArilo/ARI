@@ -114,7 +114,13 @@ public class RecordLastLocationListener implements Listener {
         Location location;
         SpawnLocation spawnLocation = Ari.instance.getConfigurationManager().get(FunctionConfig.class).getSpawnLocation();
         if (spawnLocation != null) {
-            location = new Location(Bukkit.getServer().getWorld(spawnLocation.getWorldName()), spawnLocation.getX(), spawnLocation.getY(), spawnLocation.getZ(), spawnLocation.getYaw(), spawnLocation.getPitch());
+            World spawnWorld = Bukkit.getServer().getWorld(spawnLocation.getWorldName());
+            if (spawnWorld == null) {
+                Ari.instance.getLog().warn("spawn location world '{}' not loaded, fallback to current world spawn.", spawnLocation.getWorldName());
+                location = world.getSpawnLocation();
+            } else {
+                location = new Location(spawnWorld, spawnLocation.getX(), spawnLocation.getY(), spawnLocation.getZ(), spawnLocation.getYaw(), spawnLocation.getPitch());
+            }
         } else {
             Ari.instance.getLog().debug("not setting spawn location.fallback server spawn location.");
             location = world.getSpawnLocation();

@@ -167,15 +167,21 @@ public class OnPlayerJoinAndLeaveListener implements Listener {
             if(firstJoinSpawn) {
                 SpawnLocation spawnLocation = config.getSpawnLocation();
                 if (spawnLocation != null) {
-                    UUID id = Ari.TELEPORTING_SERVICE.teleport(player, new Location(
-                            Bukkit.getServer().getWorld(spawnLocation.getWorldName()),
-                            spawnLocation.getX(),
-                            spawnLocation.getY(),
-                            spawnLocation.getZ(),
-                            spawnLocation.getYaw(),
-                            spawnLocation.getPitch()
-                    ));
-                    Ari.TELEPORTING_SERVICE.after(id, () -> this.checkSafeLanding(player));
+                    World spawnWorld = Bukkit.getServer().getWorld(spawnLocation.getWorldName());
+                    if (spawnWorld == null) {
+                        Ari.instance.getLog().warn("spawn location world '{}' not loaded, skip first-join spawn teleport.", spawnLocation.getWorldName());
+                        this.checkSafeLanding(player);
+                    } else {
+                        UUID id = Ari.TELEPORTING_SERVICE.teleport(player, new Location(
+                                spawnWorld,
+                                spawnLocation.getX(),
+                                spawnLocation.getY(),
+                                spawnLocation.getZ(),
+                                spawnLocation.getYaw(),
+                                spawnLocation.getPitch()
+                        ));
+                        Ari.TELEPORTING_SERVICE.after(id, () -> this.checkSafeLanding(player));
+                    }
                 } else {
                     Ari.instance.getLog().info("server not set spawn location.");
                     this.checkSafeLanding(player);

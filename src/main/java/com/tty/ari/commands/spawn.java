@@ -13,6 +13,7 @@ import com.tty.ari.states.teleport.TeleportStateService;
 import com.tty.ari.tool.ConfigUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
@@ -38,11 +39,17 @@ public class spawn extends LiteralArgumentCommand {
             ConfigUtils.t("function.spawn.no-spawn", player).thenAccept(player::sendMessage);
             return;
         }
+        World spawnWorld = Bukkit.getServer().getWorld(value.getWorldName());
+        if (spawnWorld == null) {
+            Ari.instance.getLog().warn("spawn location world '{}' not loaded.", value.getWorldName());
+            ConfigUtils.t("function.spawn.no-spawn", player).thenAccept(player::sendMessage);
+            return;
+        }
         Ari.instance.getStatusManager().get(TeleportStateService.class).addState(
                 new EntityToLocationState(
                     player,
                     config.getTeleportDelay(TeleportType.SPAWN),
-                    new Location(Bukkit.getWorld(value.getWorldName()), value.getX(), value.getY(), value.getZ(), value.getYaw(), value.getPitch()),
+                    new Location(spawnWorld, value.getX(), value.getY(), value.getZ(), value.getYaw(), value.getPitch()),
                     TeleportType.SPAWN)
         );
 
