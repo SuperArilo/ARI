@@ -173,6 +173,7 @@ public class Ari extends AbstractJavaPlugin {
                 new CustomChatFormantListener(),
                 new KeepInventoryAndExperience(),
                 new CustomPlayerDeathListener(),
+                new MuteChatListener(),
                 new BreakAndExplodeListener(),
                 new AutoSeedListener(),
                 new MobBossBarListener(),
@@ -223,6 +224,7 @@ public class Ari extends AbstractJavaPlugin {
         list.add(new MaintenanceBossBarService(20L, 1L, true));
         list.add(new AttackBossBarService(5L, 1L, true));
         list.add(new PlayerVanishService(5L, 1L, false));
+        list.add(new MuteStateService(20L, 1L, true));
         return list;
     }
 

@@ -60,6 +60,15 @@ public enum SqlTable {
             start_time BIGINT NULL DEFAULT 0,
             end_time BIGINT NULL DEFAULT 0,
             reason TEXT)
+            """),
+    MUTE_LIST("""
+            CREATE TABLE IF NOT EXISTS ${tablePrefix}mute_list (
+            id INTEGER PRIMARY KEY ${autoIncrement},
+            player_uuid varchar(128) NOT NULL,
+            operator varchar(128) NOT NULL,
+            start_time BIGINT NULL DEFAULT 0,
+            end_time BIGINT NULL DEFAULT 0,
+            reason TEXT)
             """);
 
     private final String sql;

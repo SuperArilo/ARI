@@ -18,6 +18,7 @@ import com.tty.ari.dto.state.player.PlayerChatState;
 import com.tty.ari.dto.state.teleport.PreEntityToEntityState;
 import com.tty.ari.dto.state.teleport.RandomTpState;
 import com.tty.ari.entity.BanPlayer;
+import com.tty.ari.entity.MutePlayer;
 import com.tty.ari.entity.ServerPlayer;
 import com.tty.ari.entity.WhitelistInstance;
 import com.tty.ari.enumType.lang.*;
@@ -280,6 +281,39 @@ public class Placeholder {
         registry.register(PlaceholderDefinition.of(
                 PlaceholderBanPlayerType.BAN_OPERATOR,
                 PlaceholderResolve.ofOfflinePlayer(offlinePlayer -> Ari.REPOSITORY_MANAGER.bans().findOne(Query.of(BanPlayer.class).eq(BanPlayer::getPlayerUUID, offlinePlayer.getUniqueId().toString()))
+                        .thenApply(i -> {
+                            if (i.isEmpty()) return Ari.DATA_SERVICE.getValue("base.none");
+                            String name;
+                            Operator operator = Operator.fromUuid(i.get().getOperator());
+                            if(operator != null) {
+                                name = operator.name();
+                            } else {
+                                name = PlayerCache.getPlayer(UUID.fromString(i.get().getOperator())).getName();
+                            }
+                            return name;
+                        }))
+        ));
+        registry.register(PlaceholderDefinition.of(
+                PlaceholderMutePlayerType.MUTE_TOTAL_TIME,
+                PlaceholderResolve.ofOfflinePlayer(offlinePlayer -> Ari.REPOSITORY_MANAGER.mutes().findOne(Query.of(MutePlayer.class).eq(MutePlayer::getPlayerUUID, offlinePlayer.getUniqueId().toString()))
+                        .thenApply(i -> i.map(mutePlayer -> TimeFormatUtils.format(mutePlayer.getEndTime() - mutePlayer.getStartTime())).orElseGet(() -> Ari.DATA_SERVICE.getValue("base.none"))))
+        ));
+        registry.register(PlaceholderDefinition.of(
+                PlaceholderMutePlayerType.MUTE_END_TIME,
+                PlaceholderResolve.ofOfflinePlayer(offlinePlayer -> Ari.REPOSITORY_MANAGER.mutes().findOne(Query.of(MutePlayer.class).eq(MutePlayer::getPlayerUUID, offlinePlayer.getUniqueId().toString()))
+                        .thenApply(i -> i.map(mutePlayer -> TimeFormatUtils.format(Math.max(0, mutePlayer.getEndTime() - System.currentTimeMillis()))).orElseGet(() -> Ari.DATA_SERVICE.getValue("base.none"))))
+        ));
+        registry.register(PlaceholderDefinition.of(
+                PlaceholderMutePlayerType.MUTE_REASON,
+                PlaceholderResolve.ofOfflinePlayer(offlinePlayer -> Ari.REPOSITORY_MANAGER.mutes().findOne(Query.of(MutePlayer.class).eq(MutePlayer::getPlayerUUID, offlinePlayer.getUniqueId().toString()))
+                        .thenApply(i -> {
+                            if (i.isEmpty()) return Ari.DATA_SERVICE.getValue("base.none");
+                            return i.get().getReason();
+                        }))
+        ));
+        registry.register(PlaceholderDefinition.of(
+                PlaceholderMutePlayerType.MUTE_OPERATOR,
+                PlaceholderResolve.ofOfflinePlayer(offlinePlayer -> Ari.REPOSITORY_MANAGER.mutes().findOne(Query.of(MutePlayer.class).eq(MutePlayer::getPlayerUUID, offlinePlayer.getUniqueId().toString()))
                         .thenApply(i -> {
                             if (i.isEmpty()) return Ari.DATA_SERVICE.getValue("base.none");
                             String name;

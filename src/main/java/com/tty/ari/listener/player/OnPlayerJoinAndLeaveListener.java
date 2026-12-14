@@ -10,14 +10,17 @@ import com.tty.ari.configuration.FunctionConfig;
 import com.tty.ari.dto.SpawnLocation;
 import com.tty.ari.dto.state.GuiState;
 import com.tty.ari.dto.state.player.MaintenanceBossBarState;
+import com.tty.ari.dto.state.player.MuteState;
 import com.tty.ari.dto.state.player.OnCheckPlayerGuiState;
 import com.tty.ari.dto.state.player.PlayerAFKState;
 import com.tty.ari.dto.state.player.PlayerSaveState;
 import com.tty.ari.entity.BanPlayer;
+import com.tty.ari.entity.MutePlayer;
 import com.tty.ari.entity.ServerPlayer;
 import com.tty.ari.entity.WhitelistInstance;
 import com.tty.ari.enumType.TeleportType;
 import com.tty.ari.states.MaintenanceBossBarService;
+import com.tty.ari.states.MuteStateService;
 import com.tty.ari.states.PlayerAFKService;
 import com.tty.ari.states.PlayerSaveDataStateService;
 import com.tty.ari.states.PlayerVanishService;
@@ -207,6 +210,20 @@ public class OnPlayerJoinAndLeaveListener implements Listener {
             //将玩家添加进缓存
             PlayerCache.addPlayer(player);
 
+            String uuidString = player.getUniqueId().toString();
+            Ari.REPOSITORY_MANAGER.mutes().findOne(Query.of(MutePlayer.class).eq(MutePlayer::getPlayerUUID, uuidString)).thenAccept(mute -> {
+                if (mute.isEmpty()) return;
+                if (mute.get().getEndTime() <= System.currentTimeMillis()) {
+                    Ari.REPOSITORY_MANAGER.mutes().delete(Query.of(MutePlayer.class).eq(MutePlayer::getPlayerUUID, uuidString));
+                    return;
+                }
+                Ari.instance.getStatusManager().get(MuteStateService.class).addState(new MuteState(player, mute.get().getEndTime(), mute.get().getReason()));
+            }).whenComplete((v, err) -> {
+                if (err != null) {
+                    Ari.instance.getLog().warn(err, "load mute state of player uuid {} error.", uuidString);
+                }
+            });
+
         }));
     }
 
@@ -228,6 +245,8 @@ public class OnPlayerJoinAndLeaveListener implements Listener {
         for (GuiState state : manager.get(GuiManagerStateService.class).getStates(player)) {
             state.setOver(true);
         }
+        //停止禁言状态（数据库记录保留，重新登录后重建）
+        manager.get(MuteStateService.class).stopStateByOwner(player);
 
         PlayerCache.removePlayer(player.getUniqueId());
     }

@@ -137,6 +137,7 @@ public class SQLInstance {
         configuration.addMapper(HomeMapper.class);
         configuration.addMapper(WhitelistMapper.class);
         configuration.addMapper(BanPlayerMapper.class);
+        configuration.addMapper(MutePlayerMapper.class);
 
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
         DynamicTableNameInnerInterceptor innerInterceptor = new DynamicTableNameInnerInterceptor((sql, original) -> this.getTablePrefix() + original);

@@ -7,12 +7,14 @@ import com.tty.api.persistence.CachedRepository;
 import com.tty.api.persistence.model.EntityModel;
 import com.tty.api.persistence.runtime.RepositoryRegistry;
 import com.tty.ari.entity.BanPlayer;
+import com.tty.ari.entity.MutePlayer;
 import com.tty.ari.entity.ServerHome;
 import com.tty.ari.entity.ServerPlayer;
 import com.tty.ari.entity.ServerWarp;
 import com.tty.ari.entity.WhitelistInstance;
 import com.tty.ari.mapper.BanPlayerMapper;
 import com.tty.ari.mapper.HomeMapper;
+import com.tty.ari.mapper.MutePlayerMapper;
 import com.tty.ari.mapper.PlayersMapper;
 import com.tty.ari.mapper.WarpMapper;
 import com.tty.ari.mapper.WhitelistMapper;
@@ -30,6 +32,7 @@ public final class RepositoryManager implements AutoCloseable {
     private final CachedRepository<ServerWarp, Long> warps;
     private final CachedRepository<ServerPlayer, Integer> players;
     private final CachedRepository<BanPlayer, Long> bans;
+    private final CachedRepository<MutePlayer, Long> mutes;
     private final CachedRepository<WhitelistInstance, Long> whitelist;
 
     public RepositoryManager(AbstractJavaPlugin plugin, SQLInstance sql) {
@@ -53,6 +56,9 @@ public final class RepositoryManager implements AutoCloseable {
         this.bans = this.registry.register(RepositoryRegistry.create(log,
                 EntityModel.shared(BanPlayer.class, BanPlayer::getId),
                 BanPlayerMapper.class, factory, executor, sqlType));
+        this.mutes = this.registry.register(RepositoryRegistry.create(log,
+                EntityModel.shared(MutePlayer.class, MutePlayer::getId),
+                MutePlayerMapper.class, factory, executor, sqlType));
         this.whitelist = this.registry.register(RepositoryRegistry.create(log,
                 EntityModel.shared(WhitelistInstance.class, WhitelistInstance::getId),
                 WhitelistMapper.class, factory, executor, sqlType));
@@ -72,6 +78,10 @@ public final class RepositoryManager implements AutoCloseable {
 
     public CachedRepository<BanPlayer, Long> bans() {
         return this.bans;
+    }
+
+    public CachedRepository<MutePlayer, Long> mutes() {
+        return this.mutes;
     }
 
     public CachedRepository<WhitelistInstance, Long> whitelist() {

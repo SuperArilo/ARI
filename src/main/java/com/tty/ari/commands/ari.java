@@ -48,6 +48,7 @@ public class ari extends LiteralArgumentCommand {
             new TeleportToPlayer(),
             new GameMode(),
             new Weather(),
+            new mute(),
             new Debug(),
             new Reload()
         );

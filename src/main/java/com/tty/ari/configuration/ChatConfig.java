@@ -23,6 +23,18 @@ public class ChatConfig extends BaseDownloadUrlConfig implements AllowEnableConf
         return this.getBool("chat.enable", false);
     }
 
+    public boolean isMuteEnable() {
+        return this.getBool("chat.mute.enable", true);
+    }
+
+    public boolean isMuteNotifyAdmins() {
+        return this.getBool("chat.mute.notify-admins", true);
+    }
+
+    public boolean isBlockPrivateMessage() {
+        return this.getBool("chat.mute.block-private-message", false);
+    }
+
     public boolean isCooldownEnable() {
         return this.getBool("chat.cooldown.enable", true);
     }
