@@ -261,7 +261,7 @@ public class Placeholder {
                 PlaceholderResolve.ofPlayerSync(player -> String.valueOf(Ari.instance.getConfig().getInt("server.maintenance.kick_delay", 10)))
         ));
         registry.register(PlaceholderDefinition.of(
-                PlaceholderBanPlayerType.BAN_T0TAL_TIME,
+                PlaceholderBanPlayerType.BAN_TOTAL_TIME,
                 PlaceholderResolve.ofOfflinePlayer(offlinePlayer -> Ari.REPOSITORY_MANAGER.bans().findOne(Query.of(BanPlayer.class).eq(BanPlayer::getPlayerUUID, offlinePlayer.getUniqueId().toString()))
                 .thenApply(i -> i.map(banPlayer -> TimeFormatUtils.format(banPlayer.getEndTime() - banPlayer.getStartTime())).orElseGet(() -> Ari.DATA_SERVICE.getValue("base.none"))))
         ));
