@@ -43,43 +43,28 @@ public class MuteList extends LiteralArgumentCommand {
 
     public static void Build_Mute_List(CommandSender sender, Integer pageNum) {
         String baseCommand = "/" + Ari.instance.getName() + " mute list ";
+        long now = System.currentTimeMillis();
 
         ConfigUtils.t("function.mute.list-requesting").thenAccept(component -> Ari.instance.getScheduler().run(i -> sender.sendMessage(component)))
-        .thenCompose(e -> Ari.REPOSITORY_MANAGER.mutes().findAll(Query.of(MutePlayer.class).orderByDesc(MutePlayer::getId)))
-        .thenCompose(records -> {
-            long now = System.currentTimeMillis();
-            List<MutePlayer> active = new ArrayList<>();
-            for (MutePlayer record : records) {
-                if (record.getEndTime() <= now) {
-                    Ari.REPOSITORY_MANAGER.mutes().delete(Query.of(MutePlayer.class).eq(MutePlayer::getId, record.getId()));
-                } else {
-                    active.add(record);
-                }
-            }
-
-            if (active.isEmpty()) {
+        .thenCompose(e -> Ari.REPOSITORY_MANAGER.mutes().findPage(Query.of(MutePlayer.class).gt(MutePlayer::getEndTime, now).orderByDesc(MutePlayer::getId), pageNum, PAGE_SIZE))
+        .thenCompose(page -> {
+            List<MutePlayer> records = page.records();
+            if (records.isEmpty()) {
                 Ari.instance.getScheduler().run(i -> sender.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.page-change.none-next"))));
                 return CompletableFuture.completedFuture(null);
             }
 
-            int total = active.size();
-            int totalPages = (total + PAGE_SIZE - 1) / PAGE_SIZE;
-            final int page = Math.min(pageNum, totalPages);
-            int from = (page - 1) * PAGE_SIZE;
-            int to = Math.min(from + PAGE_SIZE, total);
-            List<MutePlayer> pageRecords = active.subList(from, to);
-
             ComponentListPage dataPage = Ari.DATA_SERVICE.createComponentDataPage(
                     ConfigUtils.tAfter("function.mute.page-title"),
-                    baseCommand + (page == 1 ? page : page - 1),
-                    baseCommand + (page + 1),
-                    page,
-                    totalPages,
-                    total);
+                    baseCommand + (pageNum == 1 ? pageNum : pageNum - 1),
+                    baseCommand + (pageNum + 1),
+                    (int) page.currentPage(),
+                    (int) page.totalPages(),
+                    (int) page.total());
 
             List<CompletableFuture<Component>> lineFutures = new ArrayList<>();
 
-            for (MutePlayer mutePlayer : pageRecords) {
+            for (MutePlayer mutePlayer : records) {
                 String uuid = mutePlayer.getPlayerUUID();
                 OfflinePlayer offlinePlayer = PlayerCache.getPlayer(UUID.fromString(uuid));
                 lineFutures.add(ConfigUtils.tList("server.player.mute.list-show", offlinePlayer).thenCombine(ConfigUtils.t("server.player.mute.unable-record", offlinePlayer), (e, i) -> {
