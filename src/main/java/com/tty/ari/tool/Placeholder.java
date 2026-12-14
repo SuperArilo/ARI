@@ -14,6 +14,7 @@ import com.tty.api.utils.TimeFormatUtils;
 import com.tty.ari.Ari;
 import com.tty.ari.configuration.lang.LangConfig;
 import com.tty.ari.dto.SleepingWorld;
+import com.tty.ari.dto.state.player.PlayerChatState;
 import com.tty.ari.dto.state.teleport.PreEntityToEntityState;
 import com.tty.ari.dto.state.teleport.RandomTpState;
 import com.tty.ari.entity.BanPlayer;
@@ -79,7 +80,11 @@ public class Placeholder {
         ));
         registry.register(PlaceholderDefinition.of(
                 PlaceholderServer.PLUGIN_BUILD_TIME,
-                PlaceholderResolve.ofWhenNullSync((() -> OffsetDateTime.parse(PLUGIN_INFO.getProperty("git.build.time")).format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))))
+                PlaceholderResolve.ofWhenNullSync((() -> {
+                    String time = PLUGIN_INFO.getProperty("git.build.time");
+                    if (time == null) return null;
+                    return OffsetDateTime.parse(time).format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+                }))
         ));
         registry.register(PlaceholderDefinition.of(
                 PlaceholderServer.PLUGIN_BUILD_VERSION,
@@ -153,6 +158,7 @@ public class Placeholder {
                 PlaceholderResolve.ofPlayerSync(player -> {
                     World world = player.getWorld();
                     SleepingWorld sleepingWorld = PlayerSkipNight.SLEEPING_WORLD.get(world);
+                    if (sleepingWorld == null) return "";
                     return String.valueOf(sleepingWorld.getTimeManager().getAddTick());
                 })
         ));
@@ -319,7 +325,9 @@ public class Placeholder {
         registry.register(PlaceholderDefinition.of(
                 PlaceholderPlayerChat.CHAT_MESSAGE,
                 PlaceholderResolve.ofPlayerSync(player -> {
-                    String convert = ColorConverterLegacy.convert(MiniMessage.miniMessage().serialize(Ari.instance.getStatusManager().get(PlayerChatService.class).getStates(player).getFirst().getMessage()));
+                    List<PlayerChatState> states = Ari.instance.getStatusManager().get(PlayerChatService.class).getStates(player);
+                    if (states.isEmpty()) return "";
+                    String convert = ColorConverterLegacy.convert(MiniMessage.miniMessage().serialize(states.getFirst().getMessage()));
                     return PlainTextComponentSerializer.plainText().serialize(MiniMessage.miniMessage().deserialize(convert));
                 })
         ));
