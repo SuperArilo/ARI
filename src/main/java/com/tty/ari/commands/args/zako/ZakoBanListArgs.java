@@ -1,55 +1,50 @@
 package com.tty.ari.commands.args.zako;
 
-import com.mojang.brigadier.arguments.ArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.tty.api.annotations.command.ArgumentCommand;
 import com.tty.api.annotations.command.CommandMeta;
-import com.tty.api.command.SuperHandsomeCommand;
+import com.tty.api.dto.PageResult;
+import com.tty.api.persistence.query.Query;
 import com.tty.ari.Ari;
-import com.tty.ari.command.RequiredArgumentCommand;
-import org.bukkit.command.CommandSender;
-import org.jetbrains.annotations.NotNull;
+import com.tty.ari.command.LiteralArgumentCommand;
+import com.tty.ari.command.RequiredArgumentPageListCommand;
+import com.tty.ari.entity.BanPlayer;
+import com.tty.ari.tool.ConfigUtils;
+import com.tty.ari.tool.PlayerCache;
+import net.kyori.adventure.text.Component;
+import org.bukkit.OfflinePlayer;
+import org.jspecify.annotations.NonNull;
 
-import java.util.List;
-import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-
-import static com.tty.ari.commands.sub.zako.ZakoBanList.Build_Zako_Ban_List;
 
 @CommandMeta(displayName = "page (int)", permission = "ari.command.zako.banlist", tokenLength = 3, allowConsole = true)
 @ArgumentCommand
-public class ZakoBanListArgs extends RequiredArgumentCommand<Integer> {
+public class ZakoBanListArgs extends RequiredArgumentPageListCommand<BanPlayer> {
 
-    @Override
-    protected @NotNull ArgumentType<Integer> argumentType() {
-        return IntegerArgumentType.integer(1);
+    public ZakoBanListArgs(LiteralArgumentCommand parent) {
+        super(parent);
     }
 
     @Override
-    public CompletableFuture<Set<String>> tabSuggestions(CommandSender sender, String[] args) {
-        return null;
+    protected @NonNull CompletableFuture<PageResult<BanPlayer>> getData(int pageNum, int pageSize) {
+        return Ari.REPOSITORY_MANAGER.bans().findPage(Query.of(BanPlayer.class).orderByDesc(BanPlayer::getId), pageNum, pageSize);
     }
 
     @Override
-    public List<SuperHandsomeCommand> thenCommands() {
-        return List.of();
+    protected Component pageTitleComponent() {
+        return ConfigUtils.tAfter("function.zako.page-title.ban");
     }
 
     @Override
-    public void execute(CommandSender sender, String[] args) {
-        int pageNum;
-        try {
-            pageNum = Integer.parseInt(args[2]);
-        } catch (NumberFormatException e) {
-            sender.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-edit.number.format-error")));
-            pageNum = 1;
-        }
-        Build_Zako_Ban_List(sender, pageNum);
-    }
-
-    @Override
-    protected boolean isEnableInGame() {
-        return true;
+    protected @NonNull CompletableFuture<Component> renderPageItem(BanPlayer entity) {
+        OfflinePlayer offlinePlayer = PlayerCache.getPlayer(UUID.fromString(entity.getPlayerUUID()));
+        return ConfigUtils.tList("server.player.zako.list-show.ban", offlinePlayer).thenCombine(ConfigUtils.t("server.player.zako.unable-record", offlinePlayer), (e, i) -> {
+            Component t = e;
+            if (offlinePlayer.getName() == null) {
+                t = t.appendNewline().append(i);
+            }
+            return t;
+        });
     }
 
 }

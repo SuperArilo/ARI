@@ -66,11 +66,7 @@ public class ZakoInfoArgs extends RequiredArgumentCommand<String> {
             }
         }).exceptionally(e -> {
             Ari.instance.getLog().error(e);
-            if (sender instanceof Player player) {
-                ConfigUtils.t("function.zako.list-request-error", player).thenAccept(sender::sendMessage);
-            } else {
-                ConfigUtils.t("function.zako.list-request-error").thenAccept(sender::sendMessage);
-            }
+            sender.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.page-change.request-error")));
             return null;
         });
 
