@@ -12,6 +12,7 @@ import com.tty.api.dto.TempRegisterService;
 import com.tty.api.scheduler.Scheduler;
 import com.tty.api.service.*;
 import com.tty.api.service.placeholder.PlaceholderRegistry;
+import com.tty.api.state.State;
 import com.tty.api.state.StateService;
 import com.tty.ari.configuration.*;
 import com.tty.ari.configuration.home.HomeConfig;
@@ -207,7 +208,7 @@ public class Ari extends AbstractJavaPlugin {
     }
 
     @Override
-    protected @Nullable List<StateService<?>> services() {
+    protected @Nullable List<StateService<? extends State>> services() {
         ArrayList<StateService<?>> list = new ArrayList<>();
         list.add(new PreTeleportStateService(20L, 1L, false));
         list.add(new TeleportStateService(20L, 1L, false));
