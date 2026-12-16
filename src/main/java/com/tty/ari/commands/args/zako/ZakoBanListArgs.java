@@ -47,4 +47,9 @@ public class ZakoBanListArgs extends RequiredArgumentPageListCommand<BanPlayer> 
         });
     }
 
+    @Override
+    protected boolean isEnableInGame() {
+        return true;
+    }
+
 }

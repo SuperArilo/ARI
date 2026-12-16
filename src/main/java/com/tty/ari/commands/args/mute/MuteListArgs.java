@@ -48,4 +48,9 @@ public class MuteListArgs extends RequiredArgumentPageListCommand<MutePlayer> {
         });
     }
 
+    @Override
+    protected boolean isEnableInGame() {
+        return true;
+    }
+
 }

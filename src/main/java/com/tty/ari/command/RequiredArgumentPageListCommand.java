@@ -2,6 +2,7 @@ package com.tty.ari.command;
 
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.tty.api.annotations.command.InfoMessages;
 import com.tty.api.annotations.command.CommandMeta;
 import com.tty.api.command.BaseRequiredArgumentPageListCommand;
 import com.tty.api.command.SuperHandsomeCommand;
@@ -15,6 +16,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
+
+@InfoMessages(base = CommandInfoMessages.class, page = CommandPageInfoMessages.class)
 public abstract class RequiredArgumentPageListCommand<E> extends BaseRequiredArgumentPageListCommand<E> {
 
     private final String baseCommand;
@@ -28,52 +31,8 @@ public abstract class RequiredArgumentPageListCommand<E> extends BaseRequiredArg
     }
 
     @Override
-    protected @NotNull Component tokenNotAllow() {
-        return Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("function.public.fail"));
-    }
-
-    @Override
-    protected @NotNull Component onlyUseInGame() {
-        return Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("function.public.not-player"));
-    }
-
-    @Override
     protected boolean havePermission(CommandSender sender, String permission) {
         return Ari.PERMISSION_SERVICE.hasPermission(sender, permission);
-    }
-
-    @Override
-    protected @NotNull Component disableInGame() {
-        return Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.command.disabled"));
-    }
-
-    @Override
-    protected @NotNull Component taskAlreadyExits() {
-        return Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.task.already-exits"));
-    }
-
-    //正在请求文本
-    @Override
-    protected @NotNull Component onRequestingText() {
-        return Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.page-change.requesting"));
-    }
-
-    //请求失败时候的文本
-    @Override
-    protected @NotNull Component onRequestErrorText(CommandSender sender) {
-        return Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.page-change.request-error"));
-    }
-
-    //无数据时候的文本
-    @Override
-    protected @NotNull Component onNoDataNextText() {
-        return Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.page-change.none-next"));
-    }
-
-    //页码输入格式错误时候的文本
-    @Override
-    protected @NotNull Component onInputFormatErrorText() {
-        return Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-edit.number.format-error"));
     }
 
     //页码参数类型
@@ -90,11 +49,6 @@ public abstract class RequiredArgumentPageListCommand<E> extends BaseRequiredArg
     @Override
     public List<SuperHandsomeCommand> thenCommands() {
         return List.of();
-    }
-
-    @Override
-    protected boolean isEnableInGame() {
-        return true;
     }
 
     //页脚标题语言key

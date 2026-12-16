@@ -51,4 +51,9 @@ public class ZakoListArgs extends RequiredArgumentPageListCommand<WhitelistInsta
         });
     }
 
+    @Override
+    protected boolean isEnableInGame() {
+        return true;
+    }
+
 }
