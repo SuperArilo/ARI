@@ -48,7 +48,7 @@ public class PlayerNickList extends RequiredArgumentCommand<String> {
 
     @Override
     protected boolean isEnableInGame() {
-        return false;
+        return true;
     }
 
 }
