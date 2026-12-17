@@ -55,7 +55,7 @@ public class EnderChestToPlayer extends RequiredArgumentCommand<String> {
                 return;
             }
             if (offlinePlayer instanceof Player p) {
-                player.openInventory(p.getEnderChest());
+                Ari.instance.getScheduler().runAtEntity(player, i -> player.openInventory(p.getEnderChest()), null);
                 return;
             }
             Ari.instance.getStatusManager().get(GuiManagerStateService.class).addState(new OnCheckPlayerGuiState(player, offlinePlayer, new EnderChestEdit(player, offlinePlayer)));
