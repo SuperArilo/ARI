@@ -13,6 +13,7 @@ import com.tty.ari.states.teleport.RandomTpStateService;
 import com.tty.ari.states.teleport.TeleportStateService;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
+import org.bukkit.permissions.PermissionAttachmentInfo;
 
 import static com.tty.ari.listener.DamageTrackerListener.DAMAGE_TRACKER;
 
@@ -45,6 +46,19 @@ public class PlayerAFKService extends StateService<PlayerAFKState> {
         if (player.isInsideVehicle()) return false;
 
         return player.getFishHook() == null;
+    }
+
+    /**
+     * 只认显式授予的 ari.pass-afk（不含 OP 默认全权限带来的绕过），
+     * 避免 OP 因默认权限被无意绕过 AFK。
+     */
+    public boolean hasExplicitPassAfk(Player player) {
+        for (PermissionAttachmentInfo info : player.getEffectivePermissions()) {
+            if ("ari.pass-afk".equals(info.getPermission())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -86,7 +100,7 @@ public class PlayerAFKService extends StateService<PlayerAFKState> {
                 !preTeleportStateService.isNotHaveState(player) ||
                 !teleportStateService.isNotHaveState(player) ||
                 !this.canIntoAfkStatus(player) ||
-                Ari.PERMISSION_SERVICE.hasPermission(player, "ari.pass-afk")) {
+                this.hasExplicitPassAfk(player)) {
 
             state.setRunning(false);
             if (state.isSent()) {
