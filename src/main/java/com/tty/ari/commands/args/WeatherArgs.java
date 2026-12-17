@@ -52,25 +52,22 @@ public class WeatherArgs extends RequiredArgumentCommand<String> {
         if (world == null) return;
 
         String type = args[1].toLowerCase();
+        final boolean storm;
+        final boolean thunder;
         switch (type) {
-            case "clear" -> {
-                world.setStorm(false);
-                world.setThundering(false);
-            }
-            case "rain" -> {
-                world.setStorm(true);
-                world.setThundering(false);
-            }
-            case "thunder" -> {
-                world.setStorm(true);
-                world.setThundering(true);
-            }
+            case "clear" -> { storm = false; thunder = false; }
+            case "rain" -> { storm = true; thunder = false; }
+            case "thunder" -> { storm = true; thunder = true; }
             default -> {
                 sender.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-edit.input-error"), sender instanceof Player ? (Player) sender : null));
                 return;
             }
         }
-        ConfigUtils.t("function.weather.changed", sender instanceof Player ? (Player) sender : null).thenAccept(sender::sendMessage);
+        Ari.instance.getScheduler().run(task -> {
+            world.setStorm(storm);
+            world.setThundering(thunder);
+            ConfigUtils.t("function.weather.changed", sender instanceof Player ? (Player) sender : null).thenAccept(sender::sendMessage);
+        });
     }
 
     @Override
