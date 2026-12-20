@@ -6,6 +6,12 @@
     <groupId>com.tty</groupId>
     <artifactId>ari</artifactId>
     <version>dev-snapshot</version>
+    <licenses>
+        <license>
+            <name>MIT + NO CLAUDE License (MITNC-1.0)</name>
+            <url>https://github.com/the-shop/mitnc/blob/main/LICENSE</url>
+        </license>
+    </licenses>
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
