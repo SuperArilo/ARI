@@ -203,7 +203,7 @@ public class Placeholder {
         registry.register(PlaceholderDefinition.of(
                 PlaceholderZakoInfo.TOTAL_TIME_ON_SERVER,
                 PlaceholderResolve.ofOfflinePlayer(offlinePlayer -> Ari.REPOSITORY_MANAGER.players().findOne(Query.of(ServerPlayer.class).eq(ServerPlayer::getPlayerUUID, offlinePlayer.getUniqueId().toString()))
-                        .thenApply(i -> i.map(serverPlayer -> TimeFormatUtils.format(serverPlayer.getTotalOnlineTime())).orElseGet(() -> Ari.DATA_SERVICE.getValue("base.none"))))
+                        .thenApply(i -> i.map(serverPlayer -> TimeFormatUtils.format(serverPlayer.getTotalOnlineTime(), ConfigUtils.timeUnits())).orElseGet(() -> Ari.DATA_SERVICE.getValue("base.none"))))
         ));
         registry.register(PlaceholderDefinition.of(
                 PlaceholderZakoInfo.BAN_COUNT,
@@ -263,12 +263,12 @@ public class Placeholder {
         registry.register(PlaceholderDefinition.of(
                 PlaceholderBanPlayerType.BAN_TOTAL_TIME,
                 PlaceholderResolve.ofOfflinePlayer(offlinePlayer -> Ari.REPOSITORY_MANAGER.bans().findOne(Query.of(BanPlayer.class).eq(BanPlayer::getPlayerUUID, offlinePlayer.getUniqueId().toString()))
-                .thenApply(i -> i.map(banPlayer -> TimeFormatUtils.format(banPlayer.getEndTime() - banPlayer.getStartTime())).orElseGet(() -> Ari.DATA_SERVICE.getValue("base.none"))))
+                .thenApply(i -> i.map(banPlayer -> TimeFormatUtils.format(banPlayer.getEndTime() - banPlayer.getStartTime(), ConfigUtils.timeUnits())).orElseGet(() -> Ari.DATA_SERVICE.getValue("base.none"))))
         ));
         registry.register(PlaceholderDefinition.of(
                 PlaceholderBanPlayerType.BAN_END_TIME,
                 PlaceholderResolve.ofOfflinePlayer(offlinePlayer -> Ari.REPOSITORY_MANAGER.bans().findOne(Query.of(BanPlayer.class).eq(BanPlayer::getPlayerUUID, offlinePlayer.getUniqueId().toString()))
-                .thenApply(i -> i.map(banPlayer -> TimeFormatUtils.format(Math.max(0, banPlayer.getEndTime() - System.currentTimeMillis()))).orElseGet(() -> Ari.DATA_SERVICE.getValue("base.none"))))
+                .thenApply(i -> i.map(banPlayer -> TimeFormatUtils.format(Math.max(0, banPlayer.getEndTime() - System.currentTimeMillis()), ConfigUtils.timeUnits())).orElseGet(() -> Ari.DATA_SERVICE.getValue("base.none"))))
         ));
         registry.register(PlaceholderDefinition.of(
                 PlaceholderBanPlayerType.BAN_REASON,
@@ -296,12 +296,12 @@ public class Placeholder {
         registry.register(PlaceholderDefinition.of(
                 PlaceholderMutePlayerType.MUTE_TOTAL_TIME,
                 PlaceholderResolve.ofOfflinePlayer(offlinePlayer -> Ari.REPOSITORY_MANAGER.mutes().findOne(Query.of(MutePlayer.class).eq(MutePlayer::getPlayerUUID, offlinePlayer.getUniqueId().toString()))
-                        .thenApply(i -> i.map(mutePlayer -> TimeFormatUtils.format(mutePlayer.getEndTime() - mutePlayer.getStartTime())).orElseGet(() -> Ari.DATA_SERVICE.getValue("base.none"))))
+                        .thenApply(i -> i.map(mutePlayer -> TimeFormatUtils.format(mutePlayer.getEndTime() - mutePlayer.getStartTime(), ConfigUtils.timeUnits())).orElseGet(() -> Ari.DATA_SERVICE.getValue("base.none"))))
         ));
         registry.register(PlaceholderDefinition.of(
                 PlaceholderMutePlayerType.MUTE_END_TIME,
                 PlaceholderResolve.ofOfflinePlayer(offlinePlayer -> Ari.REPOSITORY_MANAGER.mutes().findOne(Query.of(MutePlayer.class).eq(MutePlayer::getPlayerUUID, offlinePlayer.getUniqueId().toString()))
-                        .thenApply(i -> i.map(mutePlayer -> TimeFormatUtils.format(Math.max(0, mutePlayer.getEndTime() - System.currentTimeMillis()))).orElseGet(() -> Ari.DATA_SERVICE.getValue("base.none"))))
+                        .thenApply(i -> i.map(mutePlayer -> TimeFormatUtils.format(Math.max(0, mutePlayer.getEndTime() - System.currentTimeMillis()), ConfigUtils.timeUnits())).orElseGet(() -> Ari.DATA_SERVICE.getValue("base.none"))))
         ));
         registry.register(PlaceholderDefinition.of(
                 PlaceholderMutePlayerType.MUTE_REASON,

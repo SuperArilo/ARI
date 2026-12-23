@@ -52,4 +52,21 @@ public class ConfigUtils {
         return Ari.instance.getEngine().directRender(Ari.instance.getConfigurationManager().get(LangConfig.class).getString(key));
     }
 
+    /**
+     * 从 arilib lang 读取时长单位（顺序：天、小时、分钟、秒），键缺失时回退中文默认
+     */
+    public static String[] timeUnits() {
+        return new String[]{
+                unitOrDefault("base.time.unit-day", "天"),
+                unitOrDefault("base.time.unit-hour", "小时"),
+                unitOrDefault("base.time.unit-minute", "分钟"),
+                unitOrDefault("base.time.unit-second", "秒")
+        };
+    }
+
+    private static String unitOrDefault(String key, String def) {
+        String value = Ari.DATA_SERVICE.getValue(key);
+        return (value == null || value.isEmpty()) ? def : value;
+    }
+
 }
