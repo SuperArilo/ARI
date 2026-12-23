@@ -52,7 +52,8 @@ public class ari extends LiteralArgumentCommand {
             new mute(),
             new Debug(),
             new Reload(),
-            new Lang()
+            new Lang(),
+            new rank()
         );
     }
 
