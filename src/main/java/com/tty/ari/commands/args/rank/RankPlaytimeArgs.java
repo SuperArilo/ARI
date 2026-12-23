@@ -14,7 +14,6 @@ import com.tty.ari.tool.ConfigUtils;
 import com.tty.ari.tool.PlayerCache;
 import net.kyori.adventure.text.Component;
 import org.bukkit.OfflinePlayer;
-import org.bukkit.command.CommandSender;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
@@ -22,13 +21,13 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
-@CommandMeta(displayName = "page (int)", permission = "ari.command.rank", tokenLength = 2, allowConsole = true)
+@CommandMeta(displayName = "page (int)", permission = "ari.command.rank.playtime", tokenLength = 3, allowConsole = true)
 @ArgumentCommand
-public class RankArgs extends RequiredArgumentPageListCommand<ServerPlayer> {
+public class RankPlaytimeArgs extends RequiredArgumentPageListCommand<ServerPlayer> {
 
     private static final ThreadLocal<int[]> CONTEXT = new ThreadLocal<>();
 
-    public RankArgs(LiteralArgumentCommand parent) {
+    public RankPlaytimeArgs(LiteralArgumentCommand parent) {
         super(parent);
     }
 
@@ -67,8 +66,8 @@ public class RankArgs extends RequiredArgumentPageListCommand<ServerPlayer> {
     protected @NotNull ComponentListPage dataPage(long current, long total, long totalPages) {
         return Ari.DATA_SERVICE.createComponentDataPage(
                 this.pageTitleComponent(),
-                "/rank " + (current == 1 ? current : current - 1),
-                "/rank " + (current + 1),
+                "/rank playtime " + (current == 1 ? current : current - 1),
+                "/rank playtime " + (current + 1),
                 (int) current,
                 (int) totalPages,
                 (int) total);
