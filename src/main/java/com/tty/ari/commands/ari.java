@@ -3,6 +3,7 @@ package com.tty.ari.commands;
 import com.tty.ari.command.LiteralArgumentCommand;
 import com.tty.ari.commands.sub.About;
 import com.tty.ari.commands.sub.Debug;
+import com.tty.ari.commands.sub.Lang;
 import com.tty.ari.commands.sub.Reload;
 import com.tty.api.annotations.command.CommandMeta;
 import com.tty.api.annotations.command.LiteralCommand;
@@ -50,7 +51,8 @@ public class ari extends LiteralArgumentCommand {
             new Weather(),
             new mute(),
             new Debug(),
-            new Reload()
+            new Reload(),
+            new Lang()
         );
     }
 
