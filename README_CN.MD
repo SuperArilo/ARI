@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/icon.png" alt="ARI" width="128">
+</p>
+
 # Ari - 基于现代化 Minecraft 服务器插件 (正在持续更新中)
 
 <div style="display: flex; flex-direction: column;align-items: center;">
@@ -8,7 +12,9 @@
 [![PaperMC](https://img.shields.io/badge/PaperMC-1.21%2B-cyan)](https://papermc.io/software/paper/)
 
 [![ARI](https://img.shields.io/github/v/release/SuperArilo/ARI?label=ARI&color=brightgreen)](https://github.com/SuperArilo/ARI/releases)
+[![Modrinth](https://img.shields.io/modrinth/v/419W7Z8B?label=Modrinth&color=brightgreen)](https://modrinth.com/mod/ari)
 [![ARILIB](https://img.shields.io/github/v/release/SuperArilo/ARILIB?label=ARILIB&color=brightgreen)](https://github.com/SuperArilo/ARILIB/releases)
+[![Modrinth](https://img.shields.io/modrinth/v/Y80qG4r9?label=Modrinth&color=brightgreen)](https://modrinth.com/mod/arilib)
 
 [![Vault](https://img.shields.io/badge/Vault-Required-orange)](https://github.com/MilkBowl/Vault)
 [![ARILIB](https://img.shields.io/badge/ARILIB-Required-orange)](https://github.com/SuperArilo/ARILIB)
