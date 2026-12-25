@@ -161,3 +161,28 @@ jobs:
           prerelease: ${{ steps.check_prerelease.outputs.value == 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: READ CHANGELOG
+        id: changelog
+        run: |
+          {
+            echo 'body<<MODRINTH_EOF'
+            sed '/^## /d' RELEASE_BODY.md | sed '/./,$!d'
+            echo 'MODRINTH_EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: PUBLISH TO MODRINTH
+        uses: cloudnode-pro/modrinth-publish@v2
+        with:
+          token: ${{ secrets.MODRINTH_TOKEN }}
+          project: ${{ vars.MODRINTH_PROJECT_ID }}
+          version: ${{ steps.ranges.outputs.version }}
+          changelog: ${{ steps.changelog.outputs.body }}
+          environment: server_only
+          loaders: |-
+            paper
+            folia
+            purpur
+          game-versions: |-
+            >=1.21
+          files: build-artifacts/ari-${{ steps.ranges.outputs.version }}.jar
