@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/icon.png" alt="ARI" width="128">
+</p>
+
 # Ari - A Modern Minecraft Server Plugin (Actively Updated)
 
 <div style="display: flex; flex-direction: column;align-items: center;">
