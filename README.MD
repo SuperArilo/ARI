@@ -1,4 +1,4 @@
-# Ari - 基于现代化 Minecraft 服务器插件 (正在持续更新中)
+# Ari - A Modern Minecraft Server Plugin (Actively Updated)
 
 <div style="display: flex; flex-direction: column;align-items: center;">
 
@@ -14,108 +14,113 @@
 [![ARILIB](https://img.shields.io/badge/ARILIB-Required-orange)](https://github.com/SuperArilo/ARILIB)
 </div>
 
-✨ 一个高度兼容的Minecraft插件，完美支持 **PaperMC** 和 **Folia** 核心，兼容 1.21+  
-📦 提供家园传送、地标系统、玩家交互等核心功能 + 实用游戏工具
-## ✨ 核心特性
-| 功能            | 描述                                               |
-|-----------------|----------------------------------------------------|
-| ✅ **双核兼容** | 同时支持 PaperMC 和 Folia 服务端核心               |
-| 🗺️ **GUI 系统** | 全功能可视化界面，支持自定义物品图标/名称/排序权重 |
-| 💾 **多存储**   | 支持 SQLite 和 MySQL 数据库存储                    |
-| ⚙️ **深度定制** | 所有功能均可通过配置文件高度自定义                 |
-## 🚀 功能列表
-| 功能                            | 描述                                                                         |
-|---------------------------------|------------------------------------------------------------------------------|
-| 🏠 `Home`                       | 多家园系统 + GUI管理，支持图标/名称/权重自定义 `/home`                       |
-| 🗺️ `Warp`                       | 地标系统 + GUI管理，支持传送权限/经济消耗/图标定制 `/warp`                   |
-| ↩️`Back`                         | 传送点或死亡位置返回 `/back`                                                 |
-| 📡 `Tpa`                        | 玩家间传送请求 `/tpa`                                                        |
-| 🧭 `Spawn`                      | 世界出生点传送 `/spawn`                                                      |
-| 🎲 `Rtp`                        | 随机安全传送 `/rtp`                                                          |
-| ⏳ `时间控制`                   | 实时调整游戏时间流速 `/time <period>`                                        |
-| 🌙 `夜晚加速`                   | 多人睡眠加速跳夜                                                             |
-| 📋 `Tab自定义`                  | 完全自定义玩家Tab列表显示格式                                                |
-| 📃 `白名单功能(Zako)`           | 自定义服务器玩家的管理方式 `/zako <function>`                                |
-| 👓️ `物品属性修改`               | 可快捷修改物品名称和lore属性 `/itemname` `/itemlore`                         |
-| 📺 `展示物品到聊天栏`           | 可将自己手中的物品展示到聊天栏 `/itemshow`                                   |
-| 🪑 `Sit`                        | 可在指定的楼梯或者半砖上坐下                                                 |
-| 👨‍🦽 `Player Sit`                 | 玩家之间可相互骑乘                                                           |
-| 💥 `防爆保护`                   | 防止服务器被熊。可自定义配置                                                 |
-| 🍞 `快速收获农作物`             | 副手拿种子，主手锄头右键收获更快！                                           |
-| 💀 `玩家自定义死亡信息显示`     | 可配置游戏中玩家自定义死亡信息                                               |
-| 🧡 `实体血条显示`               | 玩家攻击可受伤的实体将会显示实体对应的血量                                   |
-| 📕 `附魔指令`                   | 可通过指令快速对手中的物品进行附魔                                           |
-| 🧰 `快捷末影箱`                 | 通过指令打开自己或其他玩家的的随身末影箱 `/enderchest <player_name>`         |
-| 🛍️ `背包检查编辑`               | 可检查编辑指定玩家(或离线)的背包 `/inv <player_name>`                        |
-| 🛠️ `服务器维护模式`             | 启动服务器维护模式 `/maintenance`                                            |
-| 🚵🏻‍♀️ `AFK 模式`                   | 开启自己或指定玩家的 AFK 模式 `/AFK <player_name>`                           |
-| 🫥 `全局隐身`                   | 开启全局隐身模式来观察服务器里的玩家 `/vanish`                               |
-| 👻 `自定义玩家的前后缀名称展示` | `/nick` 指令再配合 `PlaceholderAPI` 占位符来自定义展示自定义玩家的前后缀名称 |
-| 🤐 `禁言系统`                   | 按时长禁言玩家并拦截其聊天发言，支持管理员广播与到期自动解除 `/ari mute`     |
-## 🗯️ 权限列表
-| 功能                            | 描述                               |
-|---------------------------------|------------------------------------|
-| `ari.command.home`              | 打开自己的家列表                   |
-| `ari.command.sethome`           | 设置家位置                         |
-| `ari.command.warp`              | 打开服务器公共传送点               |
-| `ari.command.setwarp`           | 设置公共传送点                     |
-| `ari.command.back`              | 返回上一次传送位置                 |
-| `ari.command.tpa`               | 传送到其他玩家                     |
-| `ari.command.tpahere`           | 请求其他玩家传送到自己             |
-| `ari.command.tpaaccept`         | 接受传送请求                       |
-| `ari.command.tparefuse`         | 拒绝传送请求                       |
-| `ari.command.spawn`             | 传送至出生点                       |
-| `ari.command.setspawn`          | 设置出生点                         |
-| `ari.command.rtp`               | 随机传送                           |
-| `ari.command.time`              | 控制时间流逝                       |
-| `ari.command.itemname`          | 修改物品名称                       |
-| `ari.command.itemlore`          | 修改物品描述                       |
-| `ari.command.itemshow`          | 展示物品                           |
-| `ari.command.zako`              | 服务器玩家设置                     |
-| `ari.command.enchant`           | 使用自定义附魔                     |
-| `ari.command.enderchest`        | 快捷打开自己的末影箱               |
-| `ari.command.enderchest.player` | 打开指定玩家的末影箱               |
-| `ari.command.inv`               | 可查看和编辑指定玩家的背包         |
-| `ari.command.afk`               | 玩家可自己开启 AFK 模式            |
-| `ari.command.afk.player`        | 开启指定玩家的 AFK 模式            |
-| `ari.command.vanish`            | 开启全局隐身模式                   |
-| `ari.command.reload`            | 重载插件配置                       |
-| `ari.command.maintenance`       | 启动服务器维护模式                 |
-| `ari.command.nick`              | 设置指定玩家昵称的前后缀           |
-| `ari.command.tp`                | 使用插件来进行指定玩家传送         |
-| `ari.command.gamemode`          | 使用插件来指定调整自己的游戏模式   |
-| `ari.count.home.<数量>`         | 设置玩家可拥有的最大家数量限制     |
-| `ari.count.warp.<数量>`         | 指定玩家可添加地标的最大数量       |
-| `ari.keep-inventory`            | 玩家死亡时保留背包内的物品         |
-| `ari.keep-experience`           | 玩家死亡时保留经验值和等级         |
-| `ari.cooldown.<传送类型>`       | 指定某种传送类型没有CD时间         |
-| `ari.totem.inventory-trigger`   | 可将不死图腾放在背包里直接使用     |
-| `ari.skip-command-cooldown`     | 可跳过指令冷却时间限制             |
-| `ari.pass-spam`                 | 为指定玩家跳过滥发消息被踢出服务器 |
-| `ari.pass-afk`                  | 可将指定玩家或组永不处于 AFK 模式  |
-| `ari.command.mute`              | 使用禁言管理指令（添加/解除）     |
-| `ari.command.mute.list`         | 查看禁言列表                       |
-| `ari.mute.bypass`               | 跳过禁言限制，可正常发言           |
+🌐 Language: [English](README.MD) | [中文](README_CN.MD)
 
-## 🕮 Placeholder 变量列表
+✨ A highly compatible Minecraft plugin that works flawlessly on both **PaperMC** and **Folia** server cores, compatible with 1.21+  
+📦 Provides core features such as home teleportation, landmark systems and player interaction, plus a collection of practical gameplay tools
 
-| 功能                       | 描述             |
-|----------------------------|------------------|
-| `%ari_player_name_prefix%` | 自定义玩家的前缀 |
-| `%ari_player_name_suffix%` | 自定义玩家的后缀 |
+## ✨ Core Features
+| Feature                     | Description                                                  |
+|-----------------------------|--------------------------------------------------------------|
+| ✅ **Dual-Core Compatibility** | Supports both PaperMC and Folia server cores                 |
+| 🗺️ **GUI System**           | Full-featured visual interfaces with customizable item icons / names / sort weights |
+| 💾 **Multiple Storage**     | Supports both SQLite and MySQL database storage              |
+| ⚙️ **Deep Customization**   | Every feature can be highly customized through configuration files |
 
-## 🛠️ 安装指南
+## 🚀 Feature List
+| Feature                           | Description                                                                       |
+|-----------------------------------|-----------------------------------------------------------------------------------|
+| 🏠 `Home`                         | Multi-home system with GUI management; supports custom icons / names / sort weights `/home` |
+| 🗺️ `Warp`                         | Server landmark (warp) system with GUI management; supports teleport permissions / economy costs / icon customization `/warp` |
+| ↩️ `Back`                         | Returns to your previous teleport destination or death location `/back`           |
+| 📡 `Tpa`                          | Player-to-player teleport requests `/tpa`                                         |
+| 🧭 `Spawn`                        | Teleports to the world spawn point `/spawn`                                       |
+| 🎲 `Rtp`                          | Random safe teleportation `/rtp`                                                  |
+| ⏳ `Time Control`                 | Adjusts the game time flow rate in real time `/time <period>`                      |
+| 🌙 `Night Acceleration`           | Multi-player sleep accelerates skipping the night                                 |
+| 📋 `Tab Customization`            | Fully customizable player list (tab) display format                               |
+| 📃 `Whitelist (Zako)`             | Customizable management of server players `/zako <function>`                       |
+| 👓️ `Item Attribute Editing`      | Quickly modifies item names and lore attributes `/itemname` `/itemlore`            |
+| 📺 `Item Show in Chat`            | Displays the item held in your hand in chat `/itemshow`                           |
+| 🪑 `Sit`                          | Sit on designated stairs or slabs                                                 |
+| 👨‍🦽 `Player Sit`                  | Players can ride on each other                                                    |
+| 💥 `Explosion Protection`         | Protects the server from griefing; fully configurable                             |
+| 🍞 `Fast Crop Harvesting`         | Hold seeds in the off-hand and a hoe in the main hand, then right-click to harvest crops faster! |
+| 💀 `Custom Death Messages`        | Configurable custom death messages for players                                    |
+| 🧡 `Entity Health Bar`            | Damageable entities display their health bar when attacked by players             |
+| 📕 `Enchant Command`              | Quickly applies enchantments to the item in hand via command                      |
+| 🧰 `Quick Ender Chest`            | Opens your own or another player's ender chest via command `/enderchest <player_name>` |
+| 🛍️ `Inventory Check & Edit`      | Inspects and edits the inventory of a specified (including offline) player `/inv <player_name>` |
+| 🛠️ `Server Maintenance Mode`     | Starts server maintenance mode `/maintenance`                                     |
+| 🚵🏻‍♀️ `AFK Mode`                  | Enables AFK mode for yourself or a specified player `/afk <player_name>`          |
+| 🫥 `Global Vanish`                | Enables global vanish mode to observe players on the server `/vanish`             |
+| 👻 `Custom Player Prefix / Suffix`| Use the `/nick` command together with `PlaceholderAPI` placeholders to display custom player prefixes and suffixes |
+| 🤐 `Mute System`                  | Mutes players for a set duration and intercepts their chat messages; supports admin broadcast and automatic expiration `/ari mute` |
 
-### 环境要求
-- PaperMC 或 Folia 1.21+ 服务器核心
-- Java 21 或更高版本
-- [Vault](https://github.com/MilkBowl/Vault) 前置插件
-- [ARILIB](https://github.com/SuperArilo/ARILIB) 前置插件
+## 🗯️ Permission List
+| Permission                        | Description                                      |
+|-----------------------------------|--------------------------------------------------|
+| `ari.command.home`                | Opens your own home list                         |
+| `ari.command.sethome`             | Sets a home location                             |
+| `ari.command.warp`                | Opens the server's public warp list              |
+| `ari.command.setwarp`             | Sets a public warp point                         |
+| `ari.command.back`                | Returns to the last teleport location            |
+| `ari.command.tpa`                 | Teleports to other players                       |
+| `ari.command.tpahere`             | Requests other players to teleport to you        |
+| `ari.command.tpaaccept`           | Accepts a teleport request                       |
+| `ari.command.tparefuse`           | Refuses a teleport request                       |
+| `ari.command.spawn`               | Teleports to the spawn point                     |
+| `ari.command.setspawn`            | Sets the spawn point                             |
+| `ari.command.rtp`                 | Random teleportation                             |
+| `ari.command.time`                | Controls the flow of time                        |
+| `ari.command.itemname`            | Modifies item names                              |
+| `ari.command.itemlore`            | Modifies item lore                               |
+| `ari.command.itemshow`            | Displays items in chat                           |
+| `ari.command.zako`                | Server player settings                           |
+| `ari.command.enchant`             | Applies custom enchantments                      |
+| `ari.command.enderchest`          | Quickly opens your own ender chest               |
+| `ari.command.enderchest.player`   | Opens a specified player's ender chest           |
+| `ari.command.inv`                 | Views and edits a specified player's inventory   |
+| `ari.command.afk`                 | Players can enable AFK mode for themselves       |
+| `ari.command.afk.player`          | Enables AFK mode for a specified player          |
+| `ari.command.vanish`              | Enables global vanish mode                       |
+| `ari.command.reload`              | Reloads plugin configuration                     |
+| `ari.command.maintenance`         | Starts server maintenance mode                   |
+| `ari.command.nick`                | Sets the prefix / suffix of a specified player's nickname |
+| `ari.command.tp`                  | Teleports to a specified player using the plugin |
+| `ari.command.gamemode`            | Adjusts your own game mode using the plugin      |
+| `ari.count.home.<count>`          | Sets the maximum number of homes a player can own |
+| `ari.count.warp.<count>`          | Sets the maximum number of warps a player can add |
+| `ari.keep-inventory`              | Keeps inventory items upon death                 |
+| `ari.keep-experience`             | Keeps experience and levels upon death           |
+| `ari.cooldown.<teleport_type>`    | Bypasses the cooldown for the specified teleport type |
+| `ari.totem.inventory-trigger`     | Uses a Totem of Undying directly from the inventory |
+| `ari.skip-command-cooldown`       | Skips command cooldown limits                    |
+| `ari.pass-spam`                   | Bypasses message-spam kicks for specified players |
+| `ari.pass-afk`                    | Specified players or groups never enter AFK mode |
+| `ari.command.mute`                | Uses mute management commands (add / remove)     |
+| `ari.command.mute.list`           | Views the mute list                              |
+| `ari.mute.bypass`                 | Bypasses mute restrictions and speaks normally   |
 
-### 安装步骤
-1. 将插件和前置Lib放入 `plugins/` 目录
-2. 重启服务器
+## 🕮 Placeholder Variable List
 
-## 🌲 bStats 统计
+| Variable                     | Description              |
+|------------------------------|--------------------------|
+| `%ari_player_name_prefix%`   | Custom player prefix     |
+| `%ari_player_name_suffix%`   | Custom player suffix     |
+
+## 🛠️ Installation Guide
+
+### Requirements
+- PaperMC or Folia 1.21+ server core
+- Java 21 or higher
+- [Vault](https://github.com/MilkBowl/Vault) prerequisite plugin
+- [ARILIB](https://github.com/SuperArilo/ARILIB) prerequisite plugin
+
+### Installation Steps
+1. Place the plugin and the prerequisite library into the `plugins/` directory
+2. Restart the server
+
+## 🌲 bStats Metrics
 
 ![Plugin Metrics](https://bstats.org/signatures/bukkit/Ari.svg)
