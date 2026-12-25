@@ -183,7 +183,7 @@ public class OnPlayerJoinAndLeaveListener implements Listener {
                                 spawnLocation.getYaw(),
                                 spawnLocation.getPitch()
                         ));
-                        Ari.TELEPORTING_SERVICE.after(id, () -> this.checkSafeLanding(player));
+                        Ari.TELEPORTING_SERVICE.after(id, success -> this.checkSafeLanding(player));
                     }
                 } else {
                     Ari.instance.getLog().info("server not set spawn location.");
@@ -307,7 +307,9 @@ public class OnPlayerJoinAndLeaveListener implements Listener {
                 Ari.instance.getLog().debug("player {} inside block, teleport safe location.", player.getName());
                 Location safeLocation = this.findSafeLocationAbove(player.getLocation());
                 UUID id = Ari.TELEPORTING_SERVICE.teleport(player, safeLocation);
-                Ari.TELEPORTING_SERVICE.after(id, () -> player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("function.teleport.not-safe-location"), player)));
+                Ari.TELEPORTING_SERVICE.after(id, success -> {
+                    if (success) player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("function.teleport.not-safe-location"), player));
+                });
             }
         }, () -> Ari.instance.getLog().error("error on player join server."));
     }

@@ -25,6 +25,7 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 public class TeleportStateService extends StateService<AsyncState> {
 
@@ -134,12 +135,12 @@ public class TeleportStateService extends StateService<AsyncState> {
         CoolDownStateService machine = Ari.instance.getStatusManager().get(CoolDownStateService.class);
 
         Location targetLocation;
-        Runnable afterAction;
+        Consumer<Boolean> afterAction;
 
         switch (state) {
             case PlayerToPlayerState toPlayerState -> {
                 targetLocation = toPlayerState.getTarget().getLocation();
-                afterAction = () -> handleTeleportAfter(owner, targetLocation,
+                afterAction = success -> handleTeleportAfter(owner, targetLocation, success,
                         () -> this.removeEntityInitData(owner),
                         () -> machine.addState(new CooldownState(owner, this.getCooldownTime(toPlayerState.getType()), toPlayerState.getType()))
                 );
@@ -150,16 +151,16 @@ public class TeleportStateService extends StateService<AsyncState> {
                     this.removeEntityInitData(owner);
                     return;
                 }
-                afterAction = () -> handleTeleportAfter(owner, targetLocation,
+                afterAction = success -> handleTeleportAfter(owner, targetLocation, success,
                         () -> this.removeEntityInitData(owner),
                         () -> machine.addState(new CooldownState(owner, this.getCooldownTime(toLocationState.getType()), toLocationState.getType()))
                 );
             }
             case EntityToLocationCallbackState callbackState -> {
                 targetLocation = callbackState.getLocation();
-                afterAction = () -> {
+                afterAction = success -> {
                     callbackState.executeCallback();
-                    handleTeleportAfter(owner, targetLocation,
+                    handleTeleportAfter(owner, targetLocation, success,
                             () -> this.removeEntityInitData(owner),
                             () -> machine.addState(new CooldownState(owner, this.getCooldownTime(callbackState.getType()), callbackState.getType()))
                     );
@@ -225,10 +226,10 @@ public class TeleportStateService extends StateService<AsyncState> {
         this.initLocationMap.remove(entity.getUniqueId());
     }
 
-    private void handleTeleportAfter(Entity owner, Location location, Runnable removeInit, Runnable addState) {
+    private void handleTeleportAfter(Entity owner, Location location, boolean success, Runnable removeInit, Runnable addState) {
         removeInit.run();
         addState.run();
-        Ari.instance.getLog().debug("entity {} teleport to x: {}, y: {}, z: {} success.", owner.getName(), location.getX(), location.getY(), location.getZ());
+        Ari.instance.getLog().debug("entity {} teleport to x: {}, y: {}, z: {} {}.", owner.getName(), location.getX(), location.getY(), location.getZ(), success ? "success" : "failed");
     }
 
 }
