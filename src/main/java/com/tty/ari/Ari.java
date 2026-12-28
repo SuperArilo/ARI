@@ -72,6 +72,7 @@ import java.util.logging.Logger;
 public class Ari extends AbstractJavaPlugin {
 
     private static final int PLUGIN_ID = 29755;
+    private static final String MODRINTH_PROJECT_ID = "419W7Z8B";
 
     public static Ari instance;
     public static SQLInstance SQL_INSTANCE;
@@ -91,6 +92,11 @@ public class Ari extends AbstractJavaPlugin {
     @Override
     protected @Nullable String getGithubAuthorLink() {
         return "https://api.github.com/repos/SuperArilo/";
+    }
+
+    @Override
+    protected @Nullable String getModrinthProjectId() {
+        return MODRINTH_PROJECT_ID;
     }
 
     @Override
