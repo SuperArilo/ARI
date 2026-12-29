@@ -14,6 +14,7 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.OfflinePlayer;
 import org.jspecify.annotations.NonNull;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -27,8 +28,20 @@ public class MuteListArgs extends RequiredArgumentPageListCommand<MutePlayer> {
 
     @Override
     protected @NonNull CompletableFuture<PageResult<MutePlayer>> getData(int pageNum, int pageSize) {
-        long now = System.currentTimeMillis();
-        return Ari.REPOSITORY_MANAGER.mutes().findPage(Query.of(MutePlayer.class).gt(MutePlayer::getEndTime, now).orderByDesc(MutePlayer::getId), pageNum, pageSize);
+        return Ari.REPOSITORY_MANAGER.mutes()
+                .findAll(Query.of(MutePlayer.class).orderByDesc(MutePlayer::getId))
+                .thenApply(all -> {
+                    long now = System.currentTimeMillis();
+                    List<MutePlayer> active = all.stream()
+                            .filter(mute -> mute.getEndTime() > now)
+                            .toList();
+                    int total = active.size();
+                    int from = (pageNum - 1) * pageSize;
+                    List<MutePlayer> records = from >= total
+                            ? List.of()
+                            : active.subList(from, Math.min(from + pageSize, total));
+                    return PageResult.build(records, total, (total + pageSize - 1) / pageSize, pageNum);
+                });
     }
 
     @Override
