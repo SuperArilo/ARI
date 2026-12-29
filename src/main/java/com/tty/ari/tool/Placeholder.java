@@ -219,6 +219,10 @@ public class Placeholder {
                 PlaceholderResolve.ofPlayerSync(player -> FormatUtils.XYZText(player.getX(), player.getY(), player.getZ()))
         ));
         registry.register(PlaceholderDefinition.of(
+                PlaceholderPlayer.PLAYER_BIOME,
+                PlaceholderResolve.ofPlayerSync(player -> player.getLocation().getBlock().getBiome().getKey().getKey())
+        ));
+        registry.register(PlaceholderDefinition.of(
                 PlaceholderZakoInfo.ZAKO_WHITELIST_OPERATOR,
                 PlaceholderResolve.ofOfflinePlayer(offlinePlayer -> Ari.REPOSITORY_MANAGER.whitelist().findOne(Query.of(WhitelistInstance.class).eq(WhitelistInstance::getPlayerUUID, offlinePlayer.getUniqueId().toString()))
                         .thenApply(whitelistInstance -> {

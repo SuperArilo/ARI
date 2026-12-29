@@ -62,6 +62,7 @@
 | 🫥 `Global Vanish`                | Enables global vanish mode to observe players on the server `/vanish`             |
 | 👻 `Custom Player Prefix / Suffix`| Use the `/nick` command together with `PlaceholderAPI` placeholders to display custom player prefixes and suffixes |
 | 🤐 `Mute System`                  | Mutes players for a set duration and intercepts their chat messages; supports admin broadcast and automatic expiration `/ari mute` |
+| 📍 `Coordinate Viewer`            | Displays your current coordinates, dimension and biome `/coord`            |
 
 ## 🗯️ Permission List
 | Permission                        | Description                                      |
@@ -95,6 +96,7 @@
 | `ari.command.nick`                | Sets the prefix / suffix of a specified player's nickname |
 | `ari.command.tp`                  | Teleports to a specified player using the plugin |
 | `ari.command.gamemode`            | Adjusts your own game mode using the plugin      |
+| `ari.command.coord`               | Views current coordinate information             |
 | `ari.count.home.<count>`          | Sets the maximum number of homes a player can own |
 | `ari.count.warp.<count>`          | Sets the maximum number of warps a player can add |
 | `ari.keep-inventory`              | Keeps inventory items upon death                 |
