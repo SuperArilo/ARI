@@ -223,6 +223,17 @@ public class Placeholder {
                 PlaceholderResolve.ofPlayerSync(player -> player.getLocation().getBlock().getBiome().getKey().getKey())
         ));
         registry.register(PlaceholderDefinition.of(
+                PlaceholderVault.PLAYER_BALANCE,
+                PlaceholderResolve.ofPlayerSync(player -> FormatUtils.formatTwoDecimalPlaces(Ari.ECONOMY_SERVICE.getBalance(player)))
+        ));
+        registry.register(PlaceholderDefinition.of(
+                PlaceholderVault.CURRENCY,
+                PlaceholderResolve.ofPlayerSync(player -> {
+                    String name = Ari.ECONOMY_SERVICE.getNameSingular();
+                    return name == null ? "" : name;
+                })
+        ));
+        registry.register(PlaceholderDefinition.of(
                 PlaceholderZakoInfo.ZAKO_WHITELIST_OPERATOR,
                 PlaceholderResolve.ofOfflinePlayer(offlinePlayer -> Ari.REPOSITORY_MANAGER.whitelist().findOne(Query.of(WhitelistInstance.class).eq(WhitelistInstance::getPlayerUUID, offlinePlayer.getUniqueId().toString()))
                         .thenApply(whitelistInstance -> {

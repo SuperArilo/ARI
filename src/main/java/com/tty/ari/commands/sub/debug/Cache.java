@@ -7,6 +7,7 @@ import com.tty.api.persistence.CachedRepository;
 import com.tty.api.persistence.model.EntityModel;
 import com.tty.ari.Ari;
 import com.tty.ari.command.LiteralArgumentCommand;
+import com.tty.ari.enumType.lang.PlaceholderDebug;
 import com.tty.ari.tool.ConfigUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
@@ -28,7 +29,7 @@ public class Cache extends LiteralArgumentCommand {
     public void execute(CommandSender sender, String[] args) {
         Collection<CachedRepository<?, ?>> repositories = Ari.REPOSITORY_MANAGER.repositories();
 
-        sender.sendMessage(ConfigUtils.tAfter("function.debug.cache.header", Map.of("count", Component.text(String.valueOf(repositories.size())))));
+        sender.sendMessage(ConfigUtils.tAfter("function.debug.cache.header", Map.of(PlaceholderDebug.COUNT_UNRESOLVED.getType(), Component.text(String.valueOf(repositories.size())))));
 
         int total = 0;
         for (CachedRepository<?, ?> repository : repositories) {
@@ -41,15 +42,15 @@ public class Cache extends LiteralArgumentCommand {
             String scope = model.grouped() ? "grouped=" + model.ownerProperty() : "shared";
             sender.sendMessage(ConfigUtils.tAfter("function.debug.cache.entry",
                     Map.of(
-                            "entity", Component.text(model.entityType().getSimpleName()),
-                            "scope", Component.text(scope),
-                            "id", Component.text(model.idProperty()),
-                            "singles", Component.text(String.valueOf(singles)),
-                            "collections", Component.text(String.valueOf(collections))
+                            PlaceholderDebug.ENTITY_UNRESOLVED.getType(), Component.text(model.entityType().getSimpleName()),
+                            PlaceholderDebug.SCOPE_UNRESOLVED.getType(), Component.text(scope),
+                            PlaceholderDebug.ID_UNRESOLVED.getType(), Component.text(model.idProperty()),
+                            PlaceholderDebug.SINGLES_UNRESOLVED.getType(), Component.text(String.valueOf(singles)),
+                            PlaceholderDebug.COLLECTIONS_UNRESOLVED.getType(), Component.text(String.valueOf(collections))
                     )
             ));
         }
-        sender.sendMessage(ConfigUtils.tAfter("function.debug.cache.total", Map.of("count", Component.text(String.valueOf(total)))));
+        sender.sendMessage(ConfigUtils.tAfter("function.debug.cache.total", Map.of(PlaceholderDebug.COUNT_UNRESOLVED.getType(), Component.text(String.valueOf(total)))));
     }
 
     @Override

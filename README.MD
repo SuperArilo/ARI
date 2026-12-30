@@ -63,6 +63,7 @@
 | 👻 `Custom Player Prefix / Suffix`| Use the `/nick` command together with `PlaceholderAPI` placeholders to display custom player prefixes and suffixes |
 | 🤐 `Mute System`                  | Mutes players for a set duration and intercepts their chat messages; supports admin broadcast and automatic expiration `/ari mute` |
 | 📍 `Coordinate Viewer`            | Displays your current coordinates, dimension and biome `/coord`            |
+| 💰 `Economy`                      | Check account balance and transfer money between players `/bal` `/pay`     |
 
 ## 🗯️ Permission List
 | Permission                        | Description                                      |
@@ -97,6 +98,8 @@
 | `ari.command.tp`                  | Teleports to a specified player using the plugin |
 | `ari.command.gamemode`            | Adjusts your own game mode using the plugin      |
 | `ari.command.coord`               | Views current coordinate information             |
+| `ari.command.bal`                 | Views account balance                            |
+| `ari.command.pay`                 | Transfers money to another player                |
 | `ari.count.home.<count>`          | Sets the maximum number of homes a player can own |
 | `ari.count.warp.<count>`          | Sets the maximum number of warps a player can add |
 | `ari.keep-inventory`              | Keeps inventory items upon death                 |

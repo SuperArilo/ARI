@@ -5,11 +5,11 @@ import com.tty.api.annotations.command.CommandMeta;
 import com.tty.api.dto.ComponentListPage;
 import com.tty.api.dto.PageResult;
 import com.tty.api.persistence.query.Query;
-import com.tty.api.utils.TimeFormatUtils;
 import com.tty.ari.Ari;
 import com.tty.ari.command.LiteralArgumentCommand;
 import com.tty.ari.command.RequiredArgumentPageListCommand;
 import com.tty.ari.entity.ServerPlayer;
+import com.tty.ari.enumType.lang.PlaceholderRank;
 import com.tty.ari.tool.ConfigUtils;
 import com.tty.ari.tool.PlayerCache;
 import net.kyori.adventure.text.Component;
@@ -54,12 +54,9 @@ public class RankPlaytimeArgs extends RequiredArgumentPageListCommand<ServerPlay
         int[] context = CONTEXT.get();
         int rank = context == null ? 0 : (context[0] - 1) * pageSize() + (++context[1]);
         OfflinePlayer offlinePlayer = PlayerCache.getPlayer(UUID.fromString(entity.getPlayerUUID()));
-        String name = offlinePlayer.getName() != null ? offlinePlayer.getName() : entity.getPlayerName();
-        return CompletableFuture.completedFuture(ConfigUtils.tAfter("server.player.rank.list-show", Map.of(
-                "rank", Component.text(String.valueOf(rank)),
-                "player_name", Component.text(name),
-                "online_time", Component.text(TimeFormatUtils.format(entity.getTotalOnlineTime(), ConfigUtils.timeUnits()))
-        )));
+        return ConfigUtils.t("server.player.rank.list-show", offlinePlayer, Map.of(
+                PlaceholderRank.RANK_UNRESOLVED.getType(), Component.text(String.valueOf(rank))
+        ));
     }
 
     @Override

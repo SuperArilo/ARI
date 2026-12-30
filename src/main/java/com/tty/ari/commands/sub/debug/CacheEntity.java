@@ -10,6 +10,7 @@ import com.tty.api.persistence.model.EntityModel;
 import com.tty.api.utils.PublicFunctionUtils;
 import com.tty.ari.Ari;
 import com.tty.ari.command.RequiredArgumentCommand;
+import com.tty.ari.enumType.lang.PlaceholderDebug;
 import com.tty.ari.tool.ConfigUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
@@ -52,16 +53,16 @@ public class CacheEntity extends RequiredArgumentCommand<String> {
             String scope = model.grouped() ? "grouped=" + model.ownerProperty() : "shared";
             sender.sendMessage(ConfigUtils.tAfter("function.debug.cache.entry",
                     Map.of(
-                            "entity", Component.text(model.entityType().getSimpleName()),
-                            "scope", Component.text(scope),
-                            "id", Component.text(model.idProperty()),
-                            "singles", Component.text(String.valueOf(repository.cachedSingleCount())),
-                            "collections", Component.text(String.valueOf(repository.cachedCollectionCount()))
+                            PlaceholderDebug.ENTITY_UNRESOLVED.getType(), Component.text(model.entityType().getSimpleName()),
+                            PlaceholderDebug.SCOPE_UNRESOLVED.getType(), Component.text(scope),
+                            PlaceholderDebug.ID_UNRESOLVED.getType(), Component.text(model.idProperty()),
+                            PlaceholderDebug.SINGLES_UNRESOLVED.getType(), Component.text(String.valueOf(repository.cachedSingleCount())),
+                            PlaceholderDebug.COLLECTIONS_UNRESOLVED.getType(), Component.text(String.valueOf(repository.cachedCollectionCount()))
                     )
             ));
             return;
         }
-        sender.sendMessage(ConfigUtils.tAfter("function.debug.cache.unknown-entity", Map.of("entity", Component.text(target))));
+        sender.sendMessage(ConfigUtils.tAfter("function.debug.cache.unknown-entity", Map.of(PlaceholderDebug.ENTITY_UNRESOLVED.getType(), Component.text(target))));
     }
 
     @Override

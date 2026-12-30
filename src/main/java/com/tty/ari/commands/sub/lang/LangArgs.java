@@ -7,6 +7,7 @@ import com.tty.api.annotations.command.CommandMeta;
 import com.tty.api.command.SuperHandsomeCommand;
 import com.tty.ari.Ari;
 import com.tty.ari.command.RequiredArgumentCommand;
+import com.tty.ari.enumType.lang.PlaceholderLang;
 import com.tty.ari.tool.ConfigUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
@@ -41,15 +42,15 @@ public class LangArgs extends RequiredArgumentCommand<String> {
         String code = args[1];
         if (!LANG_CODE_PATTERN.matcher(code).matches() || !langFile(code).exists()) {
             sender.sendMessage(ConfigUtils.tAfter("lang.not-found", Map.of(
-                    "lang_code", Component.text(code),
-                    "available_langs", Component.text(String.join(", ", availableLangs()))
+                    PlaceholderLang.LANG_CODE_UNRESOLVED.getType(), Component.text(code),
+                    PlaceholderLang.AVAILABLE_LANGS_UNRESOLVED.getType(), Component.text(String.join(", ", availableLangs()))
             )));
             return;
         }
         Ari.instance.getConfig().set("lang", code);
         Ari.instance.saveConfig();
         Ari.instance.reload(sender);
-        sender.sendMessage(ConfigUtils.tAfter("lang.switched", Map.of("lang_code", Component.text(code))));
+        sender.sendMessage(ConfigUtils.tAfter("lang.switched", Map.of(PlaceholderLang.LANG_CODE_UNRESOLVED.getType(), Component.text(code))));
     }
 
     private File langFile(String code) {

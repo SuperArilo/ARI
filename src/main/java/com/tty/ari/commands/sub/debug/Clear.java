@@ -6,6 +6,7 @@ import com.tty.api.command.SuperHandsomeCommand;
 import com.tty.api.persistence.CachedRepository;
 import com.tty.ari.Ari;
 import com.tty.ari.command.LiteralArgumentCommand;
+import com.tty.ari.enumType.lang.PlaceholderDebug;
 import com.tty.ari.tool.ConfigUtils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
@@ -31,7 +32,7 @@ public class Clear extends LiteralArgumentCommand {
             repository.clearCache();
             count++;
         }
-        sender.sendMessage(ConfigUtils.tAfter("function.debug.cache.cleared", Map.of("count", Component.text(String.valueOf(count)))));
+        sender.sendMessage(ConfigUtils.tAfter("function.debug.cache.cleared", Map.of(PlaceholderDebug.COUNT_UNRESOLVED.getType(), Component.text(String.valueOf(count)))));
     }
 
     @Override

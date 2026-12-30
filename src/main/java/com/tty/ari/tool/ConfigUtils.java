@@ -20,6 +20,14 @@ public class ConfigUtils {
         return Ari.instance.getEngine().render(Ari.instance.getConfigurationManager().get(LangConfig.class).getString(key), offlinePlayer);
     }
 
+    public static CompletableFuture<Component> t(String key, Player player, Map<String, Component> map) {
+        return Ari.instance.getEngine().render(Ari.instance.getConfigurationManager().get(LangConfig.class).getString(key), player, map);
+    }
+
+    public static CompletableFuture<Component> t(String key, OfflinePlayer offlinePlayer, Map<String, Component> map) {
+        return Ari.instance.getEngine().render(Ari.instance.getConfigurationManager().get(LangConfig.class).getString(key), offlinePlayer, map);
+    }
+
     public static CompletableFuture<Component> tList(String key, OfflinePlayer offlinePlayer) {
         return Ari.instance.getEngine().renderList(Ari.instance.getConfigurationManager().get(LangConfig.class).getStringList(key), offlinePlayer);
     }
