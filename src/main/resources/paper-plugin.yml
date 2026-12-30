@@ -3,7 +3,7 @@ version: '${project.version}'
 main: com.tty.ari.Ari
 api-version: '1.21'
 authors:
-  - Arilo007
+  - SuperArilo
 folia-supported: true
 dependencies:
   server:
