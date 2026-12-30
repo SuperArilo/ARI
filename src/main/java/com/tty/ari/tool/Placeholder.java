@@ -224,7 +224,9 @@ public class Placeholder {
         ));
         registry.register(PlaceholderDefinition.of(
                 PlaceholderVault.PLAYER_BALANCE,
-                PlaceholderResolve.ofPlayerSync(player -> FormatUtils.formatTwoDecimalPlaces(Ari.ECONOMY_SERVICE.getBalance(player)))
+                PlaceholderResolve.ofSync(
+                        player -> FormatUtils.formatTwoDecimalPlaces(Ari.ECONOMY_SERVICE.getBalance(player)),
+                        offlinePlayer -> FormatUtils.formatTwoDecimalPlaces(Ari.ECONOMY_SERVICE.getBalance(offlinePlayer)))
         ));
         registry.register(PlaceholderDefinition.of(
                 PlaceholderVault.CURRENCY,
@@ -272,7 +274,7 @@ public class Placeholder {
                         }))
         ));
         registry.register(PlaceholderDefinition.of(
-                PlaceholderMaintenance.MAINTENANCE_KICK_DEALY,
+                PlaceholderMaintenance.MAINTENANCE_KICK_DELAY,
                 PlaceholderResolve.ofPlayerSync(player -> String.valueOf(Ari.instance.getConfig().getInt("server.maintenance.kick_delay", 10)))
         ));
         registry.register(PlaceholderDefinition.of(

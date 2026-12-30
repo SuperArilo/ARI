@@ -4,7 +4,7 @@ import com.tty.api.enumType.PlaceholderTypeEnum;
 
 public enum PlaceholderRank implements PlaceholderTypeEnum {
 
-    RANK_UNRESOLVED("playtime_rank");
+    ITEM_RANK_UNRESOLVED("list_item_rank");
 
     private final String type;
 

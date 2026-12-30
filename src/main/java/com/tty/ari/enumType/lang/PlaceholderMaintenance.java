@@ -4,7 +4,7 @@ import com.tty.api.enumType.PlaceholderTypeEnum;
 
 public enum PlaceholderMaintenance implements PlaceholderTypeEnum {
 
-    MAINTENANCE_KICK_DEALY("maintenance_kick_delay");
+    MAINTENANCE_KICK_DELAY("maintenance_kick_delay");
 
     private final String type;
 

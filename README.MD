@@ -100,6 +100,7 @@
 | `ari.command.coord`               | Views current coordinate information             |
 | `ari.command.bal`                 | Views account balance                            |
 | `ari.command.pay`                 | Transfers money to another player                |
+| `ari.command.rank.money`          | Views the money ranking                          |
 | `ari.count.home.<count>`          | Sets the maximum number of homes a player can own |
 | `ari.count.warp.<count>`          | Sets the maximum number of warps a player can add |
 | `ari.keep-inventory`              | Keeps inventory items upon death                 |

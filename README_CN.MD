@@ -95,6 +95,7 @@
 | `ari.command.coord`             | 查看当前坐标信息                   |
 | `ari.command.bal`               | 查看账户余额                       |
 | `ari.command.pay`               | 向其他玩家转账                     |
+| `ari.command.rank.money`        | 查看金钱排行榜                     |
 | `ari.count.home.<数量>`         | 设置玩家可拥有的最大家数量限制     |
 | `ari.count.warp.<数量>`         | 指定玩家可添加地标的最大数量       |
 | `ari.keep-inventory`            | 玩家死亡时保留背包内的物品         |
