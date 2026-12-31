@@ -116,7 +116,7 @@ public abstract class EnchantBaseArgs <T> extends RequiredArgumentCommand<T> {
 
         String value = Ari.DATA_SERVICE.getValue("enchantment." + enchantment.key().value());
         sender.sendMessage(ConfigUtils.tAfter("function.enchant.enchant-success",
-                Map.of(PlaceholderEnchant.ENCHANT_NAME_UNRESOLVED.getType(), Component.text(value),
+                Map.of(PlaceholderEnchant.ENCHANT_NAME_UNRESOLVED.getType(), Ari.instance.getEngine().directRender(value),
                         PlaceholderEnchant.ENCHANT_LEVEL_UNRESOLVED.getType(), Component.text(level))));
     }
 }

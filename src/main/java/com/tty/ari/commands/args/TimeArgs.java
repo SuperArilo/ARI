@@ -13,7 +13,6 @@ import com.tty.ari.configuration.lang.LangConfig;
 import com.tty.ari.enumType.lang.PlaceholderTime;
 import com.tty.ari.function.TimeManager;
 import com.tty.ari.tool.ConfigUtils;
-import net.kyori.adventure.text.Component;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -59,7 +58,7 @@ public class TimeArgs extends RequiredArgumentCommand<String> {
         try {
             period = TimePeriod.valueOf(timePeriod.toUpperCase());
         } catch (Exception e) {
-            player.sendMessage(ConfigUtils.tAfter("server.time.not-exist-period", Map.of(PlaceholderTime.TIME_PERIOD_UNRESOLVED.getType(), Component.text(timePeriod))));
+            player.sendMessage(ConfigUtils.tAfter("server.time.not-exist-period", Map.of(PlaceholderTime.TIME_PERIOD_UNRESOLVED.getType(), Ari.instance.getEngine().directRender(timePeriod))));
             return;
         }
         World world = player.getWorld();

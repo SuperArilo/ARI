@@ -62,7 +62,7 @@ public class CacheEntity extends RequiredArgumentCommand<String> {
             ));
             return;
         }
-        sender.sendMessage(ConfigUtils.tAfter("function.debug.cache.unknown-entity", Map.of(PlaceholderDebug.ENTITY_UNRESOLVED.getType(), Component.text(target))));
+        sender.sendMessage(ConfigUtils.tAfter("function.debug.cache.unknown-entity", Map.of(PlaceholderDebug.ENTITY_UNRESOLVED.getType(), Ari.instance.getEngine().directRender(target))));
     }
 
     @Override
