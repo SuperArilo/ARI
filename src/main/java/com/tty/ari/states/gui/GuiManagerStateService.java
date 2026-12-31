@@ -37,7 +37,7 @@ public class GuiManagerStateService extends StateService<GuiState> {
     protected void passAddState(GuiState state) {
         if (!(state.getOwner() instanceof HumanEntity entity)) return;
         Ari.instance.getLog().debug("add state to player {} open inventory. type: {}", entity.getName(), state.getBaseInventory().getType());
-        Ari.instance.getScheduler().run(i -> entity.openInventory(state.getBaseInventory().getInventory()));
+        Ari.instance.getScheduler().runAtEntity(entity, i -> entity.openInventory(state.getBaseInventory().getInventory()), null);
     }
 
     @Override

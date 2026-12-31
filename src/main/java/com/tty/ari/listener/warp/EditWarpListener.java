@@ -34,7 +34,6 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
 
 public class EditWarpListener extends OnGuiEditListener<WarpEditor, ServerWarp> implements AsyncGuiClick {
 
@@ -71,6 +70,10 @@ public class EditWarpListener extends OnGuiEditListener<WarpEditor, ServerWarp> 
             case COST -> {
                 try {
                     Double i = Double.parseDouble(message);
+                    if (Double.isNaN(i) || Double.isInfinite(i) || i < 0) {
+                        player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-edit.number.format-error")));
+                        return false;
+                    }
                     data.setCost(i);
                 } catch (NumberFormatException e) {
                     player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-edit.number.format-error")));
@@ -99,12 +102,12 @@ public class EditWarpListener extends OnGuiEditListener<WarpEditor, ServerWarp> 
                 .delete(Query.of(ServerWarp.class).eq(ServerWarp::getWarpId, warpEditor.getWarp().getWarpId()))
                 .thenCompose(count -> {
             if (count == 1) {
-                return ConfigUtils.t("function.warp.delete-success", player).thenAccept(player::sendMessage).thenRun(() -> Ari.instance.getScheduler().run(ab -> {
+                return ConfigUtils.t("function.warp.delete-success", player).thenAccept(player::sendMessage).thenRun(() -> Ari.instance.getScheduler().runAtEntity(player, ab -> {
                             event.getInventory().close();
                             Ari.instance.getStatusManager().get(GuiManagerStateService.class).addState(new GuiState(player, new WarpList(player)));
-                        }));
+                        }, null));
             } else {
-                return ConfigUtils.t("function.warp.not-found").thenAccept(player::sendMessage);
+                return ConfigUtils.t("function.warp.not-found", player).thenAccept(player::sendMessage);
             }
         }).exceptionally(i -> {
             Ari.instance.getLog().error(i, "deleting warp error");
@@ -150,7 +153,7 @@ public class EditWarpListener extends OnGuiEditListener<WarpEditor, ServerWarp> 
                 .thenAccept(status -> {})
                 .exceptionally(i -> {
                     Ari.instance.getLog().error(i, "saving warp error");
-                    player.sendMessage(Ari.DATA_SERVICE.getValue("base.on-error"));
+                    player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-error")));
                     return null;
                 }));
         registry.addSync(FunctionType.TOP_SLOT, (event, warpEditor, player) -> {
@@ -190,7 +193,6 @@ public class EditWarpListener extends OnGuiEditListener<WarpEditor, ServerWarp> 
 
         ItemStack clickItem = event.getCurrentItem();
         if (clickItem == null) {
-            CompletableFuture.completedFuture(null);
             return;
         }
         ItemMeta clickMeta = clickItem.getItemMeta();
@@ -199,14 +201,12 @@ public class EditWarpListener extends OnGuiEditListener<WarpEditor, ServerWarp> 
 
         //检查是否有经济插件，如果没有就return
         if (type.equals(FunctionType.COST) && Ari.ECONOMY_SERVICE.isNull()) {
-            CompletableFuture.completedFuture(null);
             return;
         }
         if (type.equals(FunctionType.PERMISSION) && event.getClick().isRightClick()) {
             clickMeta.displayName(Ari.instance.getEngine().directRender(""));
             clickItem.setItemMeta(clickMeta);
             currentEditWarp.setPermission(null);
-            CompletableFuture.completedFuture(null);
             return;
         }
         event.getInventory().close();
@@ -219,8 +219,6 @@ public class EditWarpListener extends OnGuiEditListener<WarpEditor, ServerWarp> 
                         GuiType.WARP_EDIT
                 )
         );
-
-        CompletableFuture.completedFuture(null);
     }
 
     @Override

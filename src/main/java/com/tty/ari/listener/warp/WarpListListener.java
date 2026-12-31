@@ -58,9 +58,22 @@ public class WarpListListener extends BaseGuiListener<WarpList> {
                     return;
                 }
                 ServerWarp instance = optional.get();
-                boolean isOwner = UUID.fromString(instance.getCreateBy()).equals(player.getUniqueId());
+                boolean ownerResult = false;
+                try {
+                    ownerResult = UUID.fromString(instance.getCreateBy()).equals(player.getUniqueId());
+                } catch (IllegalArgumentException e) {
+                    Ari.instance.getLog().error(e, "invalid createBy for warp {}: {}", warpId, instance.getCreateBy());
+                }
+                final boolean isOwner = ownerResult;
                 if (event.isLeftClick()) {
-                    Location targetLocation = FormatUtils.parseLocation(instance.getLocation());
+                    Location targetLocation;
+                    try {
+                        targetLocation = FormatUtils.parseLocation(instance.getLocation());
+                    } catch (IllegalArgumentException e) {
+                        Ari.instance.getLog().error(e, "invalid location for warp {}: {}", warpId, instance.getLocation());
+                        ConfigUtils.t("function.warp.not-found", player).thenAccept(player::sendMessage);
+                        return;
+                    }
                     WarpConfig warpConfig = Ari.instance.getConfigurationManager().get(WarpConfig.class);
                     Ari.instance.getStatusManager().get(TeleportStateService.class).addState(new EntityToLocationCallbackState(
                             player,
@@ -75,7 +88,7 @@ public class WarpListListener extends BaseGuiListener<WarpList> {
                                         return false;
                                     }
                                 }
-                                if(!Ari.ECONOMY_SERVICE.hasEnoughBalance(player, instance.getCost()) && !isOwner && warpConfig.permission()) {
+                                if(warpConfig.cost() && !Ari.ECONOMY_SERVICE.isNull() && !isOwner && !player.isOp() && !Ari.ECONOMY_SERVICE.hasEnoughBalance(player, instance.getCost())) {
                                     ConfigUtils.t("function.warp.not-enough-money", player).thenAccept(player::sendMessage);
                                     return false;
                                 }
@@ -87,7 +100,7 @@ public class WarpListListener extends BaseGuiListener<WarpList> {
                                         warpConfig.cost() &&
                                         !Ari.ECONOMY_SERVICE.isNull()) {
                                     Ari.ECONOMY_SERVICE.withdrawPlayer(player, instance.getCost());
-                                    player.sendMessage(ConfigUtils.tAfter("teleport.costed", Map.of(PlaceholderVault.COSTED_UNRESOLVED.getType(), Component.text(instance.getCost().toString() + Ari.ECONOMY_SERVICE.getNamePlural()))));
+                                    ConfigUtils.t("teleport.costed", player, Map.of(PlaceholderVault.COSTED_UNRESOLVED.getType(), Component.text(FormatUtils.formatTwoDecimalPlaces(instance.getCost()) + " " + Ari.ECONOMY_SERVICE.getNamePlural()))).thenAccept(player::sendMessage);
                                 }}, TeleportType.WARP));
                 } else if (event.isRightClick()) {
                     if(isOwner || player.isOp()) {

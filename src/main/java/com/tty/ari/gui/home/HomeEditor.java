@@ -47,12 +47,16 @@ public class HomeEditor extends BaseConfigInventory {
                     case ICON -> item.setMaterial(this.home.getShowMaterial());
                     case RENAME -> item.setName(this.home.getHomeName());
                     case LOCATION -> {
-                        Location location = FormatUtils.parseLocation(this.home.getLocation());
-                        Map<IconKeyType, String> m = new HashMap<>();
-                        m.put(IconKeyType.X, FormatUtils.formatTwoDecimalPlaces(location.getX()));
-                        m.put(IconKeyType.Y, FormatUtils.formatTwoDecimalPlaces(location.getY()));
-                        m.put(IconKeyType.Z, FormatUtils.formatTwoDecimalPlaces(location.getZ()));
-                        item.setName(this.replaceKey(item.getName(), m));
+                        try {
+                            Location location = FormatUtils.parseLocation(this.home.getLocation());
+                            Map<IconKeyType, String> m = new HashMap<>();
+                            m.put(IconKeyType.X, FormatUtils.formatTwoDecimalPlaces(location.getX()));
+                            m.put(IconKeyType.Y, FormatUtils.formatTwoDecimalPlaces(location.getY()));
+                            m.put(IconKeyType.Z, FormatUtils.formatTwoDecimalPlaces(location.getZ()));
+                            item.setName(this.replaceKey(item.getName(), m));
+                        } catch (IllegalArgumentException e) {
+                            Ari.instance.getLog().error(e, "invalid location for home {}: {}", this.home.getHomeId(), this.home.getLocation());
+                        }
                     }
                     case TOP_SLOT -> item.setLore(item.getLore().stream().map(lore -> this.replaceKey(lore, Map.of(IconKeyType.TOP_SLOT, Ari.DATA_SERVICE.getValue(this.home.isTopSlot() ? "base.yes_re":"base.no_re")))).toList());
                 }

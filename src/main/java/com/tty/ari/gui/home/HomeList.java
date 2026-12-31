@@ -58,7 +58,7 @@ public class HomeList extends BaseDataItemConfigInventory<ServerHome> {
                     Ari.instance.getLog().error("There is a problem with the homeID: [{}] of the player: [{}]", ph.getHomeId(), this.getOfflinePlayer().getName());
                     Ari.instance.getLog().warn("Skip the rendering homeId [{}] process...", ph.getHomeId());
                     if (this.getOfflinePlayer() instanceof Player player) {
-                        player.sendMessage(Ari.DATA_SERVICE.getValue("base.on-error"));
+                        player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-error")));
                     }
                     continue;
                 }
@@ -92,7 +92,7 @@ public class HomeList extends BaseDataItemConfigInventory<ServerHome> {
             } catch (Exception e) {
                 Ari.instance.getLog().error(e, "Failed to render home item for homeId [{}], skipped.", ph.getHomeId());
                 if (this.getOfflinePlayer() instanceof Player player) {
-                    player.sendMessage(Ari.DATA_SERVICE.getValue("base.on-error"));
+                    player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-error")));
                 }
             }
         }

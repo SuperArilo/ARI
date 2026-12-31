@@ -45,6 +45,7 @@ public class EnderChestEdit extends BaseInventory {
 
     @Override
     protected void afterCreatedInventory(@NotNull Inventory inventory) {
+        Player viewer = this.surveillant;
         this.getPlugin().getScheduler().runAsync(i -> {
             NBTFileHandle data = Ari.NBT_DATA_SERVICE.getData(this.monitoree.getUniqueId().toString());
             if (data == null) {
@@ -57,7 +58,7 @@ public class EnderChestEdit extends BaseInventory {
             for (ReadWriteNBT enderItem : enderItems) {
                 int slot = enderItem.getByte("Slot") & 0xFF;
                 ItemStack itemStack = NBT.itemStackFromNBT(enderItem);
-                this.getPlugin().getScheduler().run(t -> inventory.setItem(slot, itemStack));
+                this.getPlugin().getScheduler().runAtEntity(viewer, t -> inventory.setItem(slot, itemStack), null);
             }
         });
     }

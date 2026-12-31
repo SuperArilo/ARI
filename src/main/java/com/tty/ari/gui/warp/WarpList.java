@@ -59,7 +59,7 @@ public class WarpList extends BaseDataItemConfigInventory<ServerWarp> {
                     Ari.instance.getLog().warn("There is a problem with the warpID: [{}] of the player: [{}]", serverWarp.getWarpId(), this.getOfflinePlayer().getName());
                     Ari.instance.getLog().error("Skip the rendering warpId [{}] process...", serverWarp.getWarpId());
                     if (this.getOfflinePlayer() instanceof Player player) {
-                        player.sendMessage(Ari.DATA_SERVICE.getValue("base.on-error"));
+                        player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-error")));
                     }
                     continue;
                 }
@@ -105,7 +105,7 @@ public class WarpList extends BaseDataItemConfigInventory<ServerWarp> {
             } catch (Exception e) {
                 Ari.instance.getLog().error(e, "Failed to render warp item for warpId [{}], skipped.", serverWarp.getWarpId());
                 if (this.getOfflinePlayer() instanceof Player player) {
-                    player.sendMessage(Ari.DATA_SERVICE.getValue("base.on-error"));
+                    player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-error")));
                 }
             }
         }

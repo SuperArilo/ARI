@@ -49,12 +49,16 @@ public class WarpEditor extends BaseConfigInventory {
                     case ICON -> item.setMaterial(this.warp.getShowMaterial());
                     case RENAME -> item.setName(this.warp.getWarpName());
                     case LOCATION -> {
-                        Location location = FormatUtils.parseLocation(this.warp.getLocation());
-                        Map<IconKeyType, String> m = new HashMap<>();
-                        m.put(IconKeyType.X, FormatUtils.formatTwoDecimalPlaces(location.getX()));
-                        m.put(IconKeyType.Y, FormatUtils.formatTwoDecimalPlaces(location.getY()));
-                        m.put(IconKeyType.Z, FormatUtils.formatTwoDecimalPlaces(location.getZ()));
-                        item.setName(this.replaceKey(item.getName(), m));
+                        try {
+                            Location location = FormatUtils.parseLocation(this.warp.getLocation());
+                            Map<IconKeyType, String> m = new HashMap<>();
+                            m.put(IconKeyType.X, FormatUtils.formatTwoDecimalPlaces(location.getX()));
+                            m.put(IconKeyType.Y, FormatUtils.formatTwoDecimalPlaces(location.getY()));
+                            m.put(IconKeyType.Z, FormatUtils.formatTwoDecimalPlaces(location.getZ()));
+                            item.setName(this.replaceKey(item.getName(), m));
+                        } catch (IllegalArgumentException e) {
+                            Ari.instance.getLog().error(e, "invalid location for warp {}: {}", this.warp.getWarpId(), this.warp.getLocation());
+                        }
                     }
                     case PERMISSION -> {
                         String permission = this.warp.getPermission();

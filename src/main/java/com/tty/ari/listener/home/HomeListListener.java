@@ -54,12 +54,17 @@ public class HomeListListener extends BaseGuiListener<HomeList> {
                         ServerHome found = home.get();
                         Ari.instance.getScheduler().runAtEntity(player, i -> {
                             if (event.isLeftClick()) {
-                                HomeConfig homeConfig = Ari.instance.getConfigurationManager().get(HomeConfig.class);
-                                Ari.instance.getStatusManager().get(TeleportStateService.class).addState(new EntityToLocationState(
-                                        player,
-                                        homeConfig.getDelay(),
-                                        FormatUtils.parseLocation(found.getLocation()),
-                                        TeleportType.HOME));
+                                try {
+                                    HomeConfig homeConfig = Ari.instance.getConfigurationManager().get(HomeConfig.class);
+                                    Ari.instance.getStatusManager().get(TeleportStateService.class).addState(new EntityToLocationState(
+                                            player,
+                                            homeConfig.getDelay(),
+                                            FormatUtils.parseLocation(found.getLocation()),
+                                            TeleportType.HOME));
+                                } catch (IllegalArgumentException e) {
+                                    Ari.instance.getLog().error(e, "invalid location for home {}: {}", homeId, found.getLocation());
+                                    ConfigUtils.t("function.home.not-found", player).thenAccept(player::sendMessage);
+                                }
                             } else if (event.isRightClick()) {
                                 Ari.instance.getStatusManager().get(GuiManagerStateService.class).addState(new GuiState(player, new HomeEditor(player, found)));
                             }
@@ -67,7 +72,7 @@ public class HomeListListener extends BaseGuiListener<HomeList> {
                     }).exceptionally(ex -> {
                         Ari.instance.getLog().error(ex, "error on get player homes");
                         return null;
-                    }).whenComplete((i , ex) -> Ari.instance.getScheduler().run(o -> event.getInventory().close()));
+                    }).whenComplete((i , ex) -> Ari.instance.getScheduler().runAtEntity(player, o -> event.getInventory().close(), null));
         });
         registry.addSync(FunctionType.PREV_PAGE, (event, homeList, player) -> homeList.prev());
         registry.addSync(FunctionType.NEXT_PAGE, (event, homeList, player) -> homeList.next());

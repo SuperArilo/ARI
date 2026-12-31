@@ -82,18 +82,18 @@ public class TeleportStateService extends StateService<AsyncState> {
         if (!(owner instanceof Player player && player.isOnline())) return false;
 
         if (!(state instanceof TeleportState ts) || !Ari.INTERACT_SERVICE.canTeleport(ts.getLocation(), player)) {
-            player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("function.teleport.no-permission"), player));
+            Ari.instance.getScheduler().runAtEntity(owner, i -> player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("function.teleport.no-permission"), player)), null);
             return false;
         }
 
         if (Ari.ATTACK_SERVICE.isInPvp(player)) {
-            player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("function.teleport.no-permission"), player));
+            Ari.instance.getScheduler().runAtEntity(owner, i -> player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("function.teleport.no-permission"), player)), null);
             return false;
         }
 
         //判断当前实体是否在传送冷却中
         if (!Ari.instance.getStatusManager().get(CoolDownStateService.class).getStates(owner).isEmpty()) {
-            ConfigUtils.t("teleport.cooling", player).thenAccept(owner::sendMessage);
+            ConfigUtils.t("teleport.cooling", player).thenAccept(comp -> Ari.instance.getScheduler().runAtEntity(owner, i -> owner.sendMessage(comp), null));
             return false;
         }
 

@@ -78,10 +78,10 @@ public class EditHomeListener extends OnGuiEditListener<HomeEditor, ServerHome> 
                 .delete(Query.of(ServerHome.class).eq(ServerHome::getHomeId, homeEditor.getHome().getHomeId()))
                 .thenCompose(count -> {
             if (count == 1) {
-                return ConfigUtils.t("function.home.delete-success", player).thenAccept(player::sendMessage).thenRun(() -> Ari.instance.getScheduler().run(j -> {
+                return ConfigUtils.t("function.home.delete-success", player).thenAccept(player::sendMessage).thenRun(() -> Ari.instance.getScheduler().runAtEntity(player, j -> {
                     event.getInventory().close();
                     Ari.instance.getStatusManager().get(GuiManagerStateService.class).addState(new GuiState(player, new HomeList(player)));
-                }));
+                }, null));
             } else {
                 return ConfigUtils.t("function.home.not-found", player).thenAccept(player::sendMessage);
             }
@@ -152,7 +152,7 @@ public class EditHomeListener extends OnGuiEditListener<HomeEditor, ServerHome> 
                 .thenAccept(status -> {})
                 .exceptionally(i -> {
                     Ari.instance.getLog().error(i, "save home error");
-                    player.sendMessage(Ari.DATA_SERVICE.getValue("base.on-error"));
+                    player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-error")));
                     return null;
                 }));
 
