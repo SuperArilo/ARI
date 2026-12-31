@@ -137,21 +137,18 @@ public class PlayerInventoryEdit extends BaseConfigInventory {
                 }
                 case LOCATION -> {
                     if (this.monitoree instanceof Player player) {
-                        this.getPlugin().getScheduler().runAtEntity(player, i -> {
-                            Location location = player.getLocation();
-
-                            Map<IconKeyType, String> map = Map.of(
-                                    IconKeyType.X, FormatUtils.formatTwoDecimalPlaces(location.getX()),
-                                    IconKeyType.Y, FormatUtils.formatTwoDecimalPlaces(location.getY()),
-                                    IconKeyType.Z, FormatUtils.formatTwoDecimalPlaces(location.getZ()),
-                                    IconKeyType.WORLD_NAME, location.getWorld().getName()
-                            );
-                            List<String> list = new ArrayList<>();
-                            for (String string : value.getLore()) {
-                                list.add(this.replaceKey(string, map));
-                            }
-                            value.setLore(list);
-                        }, null);
+                        Location location = player.getLocation();
+                        Map<IconKeyType, String> map = Map.of(
+                                IconKeyType.X, FormatUtils.formatTwoDecimalPlaces(location.getX()),
+                                IconKeyType.Y, FormatUtils.formatTwoDecimalPlaces(location.getY()),
+                                IconKeyType.Z, FormatUtils.formatTwoDecimalPlaces(location.getZ()),
+                                IconKeyType.WORLD_NAME, location.getWorld().getName()
+                        );
+                        List<String> list = new ArrayList<>();
+                        for (String string : value.getLore()) {
+                            list.add(this.replaceKey(string, map));
+                        }
+                        value.setLore(list);
                     } else {
                         value.setLore(List.of());
                     }

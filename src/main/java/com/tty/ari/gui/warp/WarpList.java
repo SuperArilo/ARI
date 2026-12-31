@@ -31,8 +31,6 @@ import java.util.concurrent.CompletableFuture;
 @GuiMeta(type = "warp_list")
 public class WarpList extends BaseDataItemConfigInventory<ServerWarp> {
 
-    private String baseFree = Ari.DATA_SERVICE.getValue("base.free");
-
     public WarpList(Player player) {
         super(Ari.instance, player);
     }
@@ -81,7 +79,7 @@ public class WarpList extends BaseDataItemConfigInventory<ServerWarp> {
 
                 types.put(IconKeyType.PLAYER_NAME.getKey(), Ari.instance.getEngine().directRender(PlayerCache.getPlayer(UUID.fromString(serverWarp.getCreateBy())).getName()));
                 Double cost = serverWarp.getCost();
-                types.put(IconKeyType.COST.getKey(), Ari.instance.getEngine().directRender(cost == null || cost == 0 || Ari.ECONOMY_SERVICE.isNull() ? baseFree : cost + Ari.ECONOMY_SERVICE.getNamePlural()));
+                types.put(IconKeyType.COST.getKey(), Ari.instance.getEngine().directRender(cost == null || cost == 0 || Ari.ECONOMY_SERVICE.isNull() ? Ari.DATA_SERVICE.getValue("base.free") : cost + Ari.ECONOMY_SERVICE.getNamePlural()));
                 types.put(IconKeyType.TOP_SLOT.getKey(), Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue(serverWarp.isTopSlot() ? "base.yes_re":"base.no_re")));
                 types.put(IconKeyType.PERMISSION.getKey(), Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue(hasPermission ? "base.yes_re":"base.no_re")));
 
@@ -123,12 +121,6 @@ public class WarpList extends BaseDataItemConfigInventory<ServerWarp> {
 
     @Override
     protected void beforeRenderFunctionItemsAsync(@Nullable Map<String, FunctionItems> functionItems) {
-    }
-
-    @Override
-    protected void onClose() {
-        super.onClose();
-        this.baseFree = null;
     }
 
 }
