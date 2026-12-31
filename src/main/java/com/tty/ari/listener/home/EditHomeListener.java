@@ -47,7 +47,7 @@ public class EditHomeListener extends OnGuiEditListener<HomeEditor, ServerHome> 
 
         HomeConfig homeConfig = Ari.instance.getConfigurationManager().get(HomeConfig.class);
 
-        if(!this.isContentValid(message) || homeConfig.getCheckHomeName().contains(message)) {
+        if(!this.isContentValid(message) || this.isNameBlacklisted(message, homeConfig.getCheckHomeName())) {
             player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-edit.rename.name-error")));
             return false;
         }

@@ -53,4 +53,9 @@ public abstract class OnGuiEditListener<T extends BaseInventory, D> extends Base
         return node != null && PERMISSION_NODE_PATTERN.matcher(node).matches();
     }
 
+    protected boolean isNameBlacklisted(String message, List<String> blacklist) {
+        String lower = message.toLowerCase();
+        return blacklist.stream().anyMatch(word -> lower.contains(word.toLowerCase()));
+    }
+
 }

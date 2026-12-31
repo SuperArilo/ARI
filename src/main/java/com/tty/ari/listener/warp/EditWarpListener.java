@@ -50,7 +50,7 @@ public class EditWarpListener extends OnGuiEditListener<WarpEditor, ServerWarp> 
         ServerWarp data = state.getData();
         switch (type) {
             case RENAME -> {
-                if(!this.isContentValid(message) || warpConfig.checkWarpNickName().contains(message)) {
+                if(!this.isContentValid(message) || this.isNameBlacklisted(message, warpConfig.checkWarpNickName())) {
                     player.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-edit.rename.name-error")));
                     return false;
                 }
