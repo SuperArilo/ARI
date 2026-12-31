@@ -78,7 +78,10 @@ public class PlayerAFKStatusListener implements Listener {
             if (Ari.instance.getStatusManager().get(PlayerVanishService.class).isNotHaveState(player)) {
                 Bukkit.getServer().broadcast(msg);
             }
-            player.clearTitle();
+            Ari.instance.getScheduler().runAtEntity(player, t -> player.clearTitle(), null);
+        }).exceptionally(e -> {
+            Ari.instance.getLog().error(e, "error on afk leave message");
+            return null;
         });
     }
 

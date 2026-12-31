@@ -101,7 +101,7 @@ public class RandomTpStateService extends StateService<RandomTpState> {
     protected void onEarlyExit(RandomTpState state) {
         if (state.getTrueLocation() == null) return;
         Player owner = (Player) state.getOwner();
-        owner.clearTitle();
+        Ari.instance.getScheduler().runAtEntity(owner, t -> owner.clearTitle(), null);
         ConfigUtils.t("function.rtp.location-found", owner).thenAccept(owner::sendMessage);
 
         Ari.instance.getStatusManager().get(TeleportStateService.class).addState(

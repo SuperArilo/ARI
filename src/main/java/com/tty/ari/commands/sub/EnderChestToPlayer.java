@@ -59,6 +59,10 @@ public class EnderChestToPlayer extends RequiredArgumentCommand<String> {
                 return;
             }
             Ari.instance.getStatusManager().get(GuiManagerStateService.class).addState(new OnCheckPlayerGuiState(player, offlinePlayer, new EnderChestEdit(player, offlinePlayer)));
+        }).exceptionally(e -> {
+            sender.sendMessage(Ari.instance.getEngine().directRender(Ari.DATA_SERVICE.getValue("base.on-error")));
+            Ari.instance.getLog().error(e);
+            return null;
         });
     }
 

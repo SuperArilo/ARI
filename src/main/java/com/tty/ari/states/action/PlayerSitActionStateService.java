@@ -62,7 +62,7 @@ public class PlayerSitActionStateService extends StateService<PlayerSitActionSta
         }
 
         if (!Ari.INTERACT_SERVICE.canInteract(sitBlock.getLocation(), owner)) {
-            ConfigUtils.t("function.sit.error-location", owner).thenAccept(owner::sendActionBar);
+            ConfigUtils.t("function.sit.error-location", owner).thenAccept(t -> Ari.instance.getScheduler().runAtEntity(owner, p -> owner.sendActionBar(t), null));
             return false;
         }
 
@@ -72,7 +72,7 @@ public class PlayerSitActionStateService extends StateService<PlayerSitActionSta
         if (blockData instanceof Stairs stairs) {
             //如果为倒放楼梯，不允许
             if (this.checkBlockTopIsNotAllow(owner, sitBlock) || stairs.getHalf().equals(Bisected.Half.TOP) || this.isBlockFullyInWater(sitBlock)) {
-                ConfigUtils.t("function.sit.error-location", owner).thenAccept(owner::sendActionBar);
+                ConfigUtils.t("function.sit.error-location", owner).thenAccept(t -> Ari.instance.getScheduler().runAtEntity(owner, p -> owner.sendActionBar(t), null));
             } else {
                 status = true;
             }
@@ -80,7 +80,7 @@ public class PlayerSitActionStateService extends StateService<PlayerSitActionSta
         //如果为半砖
         if (blockData instanceof Slab) {
             if (this.checkBlockTopIsNotAllow(owner, sitBlock) || this.isBlockFullyInWater(sitBlock)) {
-                ConfigUtils.t("function.sit.error-location", owner).thenAccept(owner::sendActionBar);
+                ConfigUtils.t("function.sit.error-location", owner).thenAccept(t -> Ari.instance.getScheduler().runAtEntity(owner, p -> owner.sendActionBar(t), null));
             } else {
                 status = true;
             }

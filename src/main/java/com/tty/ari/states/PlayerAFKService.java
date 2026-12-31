@@ -81,7 +81,7 @@ public class PlayerAFKService extends StateService<PlayerAFKState> {
         if (!Ari.instance.getConfig().getBoolean("server.afk.enable")) {
             state.setRunning(false);
             if (state.isSent()) {
-                player.clearTitle();
+                Ari.instance.getScheduler().runAtEntity(player, t -> player.clearTitle(), null);
             }
             state.resetStandCount();
             return;
@@ -104,7 +104,7 @@ public class PlayerAFKService extends StateService<PlayerAFKState> {
 
             state.setRunning(false);
             if (state.isSent()) {
-                player.clearTitle();
+                Ari.instance.getScheduler().runAtEntity(player, t -> player.clearTitle(), null);
             }
             state.resetStandCount();
             return;
