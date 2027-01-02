@@ -8,7 +8,6 @@ import com.tty.api.persistence.query.Query;
 import com.tty.ari.Ari;
 import com.tty.ari.configuration.FunctionConfig;
 import com.tty.ari.dto.SpawnLocation;
-import com.tty.ari.dto.state.GuiState;
 import com.tty.ari.dto.state.player.MaintenanceBossBarState;
 import com.tty.ari.dto.state.player.MuteState;
 import com.tty.ari.dto.state.player.OnCheckPlayerGuiState;
@@ -238,15 +237,6 @@ public class OnPlayerJoinAndLeaveListener implements Listener {
             event.quitMessage(null);
             ConfigUtils.t("server.message.on-leave", player).thenAccept(i -> Ari.instance.getScheduler().run(t -> Bukkit.broadcast(i)));
         }
-
-        for (PlayerSaveState state : manager.get(PlayerSaveDataStateService.class).getStates(player)) {
-            state.setOver(true);
-        }
-        for (GuiState state : manager.get(GuiManagerStateService.class).getStates(player)) {
-            state.setOver(true);
-        }
-        //停止禁言状态（数据库记录保留，重新登录后重建）
-        manager.get(MuteStateService.class).stopStateByOwner(player);
 
         PlayerCache.removePlayer(player.getUniqueId());
     }

@@ -39,7 +39,6 @@ public class PlayerVanishService extends StateService<State> implements Listener
 
     public PlayerVanishService(long rate, long c, boolean isAsync) {
         super(rate, c, isAsync, Ari.instance);
-        Ari.instance.getServer().getPluginManager().registerEvents(this, Ari.instance);
         this.glowing = new GlowingEntities(Ari.instance);
     }
 

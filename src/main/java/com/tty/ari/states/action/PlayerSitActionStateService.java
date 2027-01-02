@@ -38,7 +38,6 @@ public class PlayerSitActionStateService extends StateService<PlayerSitActionSta
     public PlayerSitActionStateService(long rate, long c, boolean isAsync) {
         super(rate, c, isAsync, Ari.instance);
         this.disableBlockList = this.getDisableList();
-        Bukkit.getServer().getPluginManager().registerEvents(this, Ari.instance);
     }
 
     @Override

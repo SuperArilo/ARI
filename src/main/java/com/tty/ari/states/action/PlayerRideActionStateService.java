@@ -5,7 +5,6 @@ import com.tty.ari.Ari;
 import com.tty.ari.configuration.GameActionConfig;
 import com.tty.ari.dto.state.action.PlayerRideActionState;
 import com.tty.api.state.StateService;
-import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -23,7 +22,6 @@ public class PlayerRideActionStateService extends StateService<PlayerRideActionS
 
     public PlayerRideActionStateService(long rate, long c, boolean isAsync) {
         super(rate, c, isAsync, Ari.instance);
-        Bukkit.getServer().getPluginManager().registerEvents(this, Ari.instance);
     }
 
     @Override
